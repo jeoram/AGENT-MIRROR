@@ -1,0 +1,5 @@
+split,n,TF-IDF+LR,Encodeur,Δ,IC95 Δ,verdict
+validation,816,0.7432,0.0585,-0.6847,"[-0.7165, -0.6482]",baseline meilleure
+test,835,0.6918,0.0513,-0.6405,"[-0.6693, -0.6056]",baseline meilleure
+hard_evaluation,736,0.6735,0.0167,-0.6568,"[-0.6813, -0.6278]",baseline meilleure
+failure_recovery,749,0.6667,0.0181,-0.6486,"[-0.6739, -0.6226]",baseline meilleure

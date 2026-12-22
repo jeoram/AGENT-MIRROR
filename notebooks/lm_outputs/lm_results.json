@@ -1,0 +1,211 @@
+{
+  "config": {
+    "MODEL_NAME": "nreimers/MiniLM-L6-H384-uncased",
+    "MAX_LEN": 512,
+    "HEAD_FRAC": 0.4,
+    "EPOCHS": 5,
+    "LR": 5e-05,
+    "BATCH": 8,
+    "GRAD_ACC": 4,
+    "SEEDS": [
+      42
+    ],
+    "QUICK_RUN": true
+  },
+  "truncation": [
+    {
+      "index": "train",
+      "lignes": 800.0,
+      "tronquées_%": 0.0,
+      "tokens_trace_médiane": 241.0,
+      "tokens_trace_p95": 312.0
+    },
+    {
+      "index": "validation",
+      "lignes": 816.0,
+      "tronquées_%": 0.0,
+      "tokens_trace_médiane": 240.0,
+      "tokens_trace_p95": 312.0
+    },
+    {
+      "index": "test",
+      "lignes": 835.0,
+      "tronquées_%": 0.0,
+      "tokens_trace_médiane": 238.0,
+      "tokens_trace_p95": 314.0
+    },
+    {
+      "index": "hard_evaluation",
+      "lignes": 736.0,
+      "tronquées_%": 0.0,
+      "tokens_trace_médiane": 214.0,
+      "tokens_trace_p95": 310.0
+    },
+    {
+      "index": "failure_recovery",
+      "lignes": 749.0,
+      "tronquées_%": 0.0,
+      "tokens_trace_médiane": 219.0,
+      "tokens_trace_p95": 311.0
+    }
+  ],
+  "train_minutes": 36.1,
+  "encoder_seed_metrics": [
+    {
+      "seed": 42,
+      "validation": 0.0585,
+      "test": 0.0513,
+      "hard_evaluation": 0.0167,
+      "failure_recovery": 0.0181
+    }
+  ],
+  "efficiency": {
+    "modèle": "nreimers/MiniLM-L6-H384-uncased",
+    "paramètres_M": 22.7,
+    "taille_disque_Mo": 91.6,
+    "inférence_ms_par_trace_cpu": 188.7,
+    "entraînement_min": 36.1,
+    "device": "cpu"
+  },
+  "encoder_vs_baseline": [
+    {
+      "split": "validation",
+      "n": 816,
+      "macro_f1_base": 0.7432,
+      "macro_f1_enc": 0.0585,
+      "delta": -0.6847,
+      "delta_ic95": [
+        -0.7165,
+        -0.6482
+      ],
+      "p(enc<=base)": 1.0,
+      "acc_base": 0.8125,
+      "acc_enc": 0.2475
+    },
+    {
+      "split": "test",
+      "n": 835,
+      "macro_f1_base": 0.6918,
+      "macro_f1_enc": 0.0513,
+      "delta": -0.6405,
+      "delta_ic95": [
+        -0.6693,
+        -0.6056
+      ],
+      "p(enc<=base)": 1.0,
+      "acc_base": 0.7629,
+      "acc_enc": 0.2144
+    },
+    {
+      "split": "hard_evaluation",
+      "n": 736,
+      "macro_f1_base": 0.6735,
+      "macro_f1_enc": 0.0167,
+      "delta": -0.6568,
+      "delta_ic95": [
+        -0.6813,
+        -0.6278
+      ],
+      "p(enc<=base)": 1.0,
+      "acc_base": 0.7378,
+      "acc_enc": 0.0802
+    },
+    {
+      "split": "failure_recovery",
+      "n": 749,
+      "macro_f1_base": 0.6667,
+      "macro_f1_enc": 0.0181,
+      "delta": -0.6486,
+      "delta_ic95": [
+        -0.6739,
+        -0.6226
+      ],
+      "p(enc<=base)": 1.0,
+      "acc_base": 0.7196,
+      "acc_enc": 0.0895
+    }
+  ],
+  "calibration": [
+    {
+      "split": "validation",
+      "ECE_base": 0.2329,
+      "ECE_enc": 0.1596
+    },
+    {
+      "split": "test",
+      "ECE_base": 0.1837,
+      "ECE_enc": 0.1264
+    },
+    {
+      "split": "hard_evaluation",
+      "ECE_base": 0.155,
+      "ECE_enc": 0.0079
+    },
+    {
+      "split": "failure_recovery",
+      "ECE_base": 0.1444,
+      "ECE_enc": 0.0014
+    }
+  ],
+  "disagreement": {
+    "False": {
+      "False": 551,
+      "True": 1464
+    },
+    "True": {
+      "False": 50,
+      "True": 255
+    }
+  },
+  "llm_vs_others": "non exécuté",
+  "final": [
+    {
+      "split": "validation",
+      "n": 816,
+      "TF-IDF+LR": 0.7432,
+      "Encodeur": 0.0585,
+      "Δ": -0.6847,
+      "IC95 Δ": [
+        -0.7165,
+        -0.6482
+      ],
+      "verdict": "baseline meilleure"
+    },
+    {
+      "split": "test",
+      "n": 835,
+      "TF-IDF+LR": 0.6918,
+      "Encodeur": 0.0513,
+      "Δ": -0.6405,
+      "IC95 Δ": [
+        -0.6693,
+        -0.6056
+      ],
+      "verdict": "baseline meilleure"
+    },
+    {
+      "split": "hard_evaluation",
+      "n": 736,
+      "TF-IDF+LR": 0.6735,
+      "Encodeur": 0.0167,
+      "Δ": -0.6568,
+      "IC95 Δ": [
+        -0.6813,
+        -0.6278
+      ],
+      "verdict": "baseline meilleure"
+    },
+    {
+      "split": "failure_recovery",
+      "n": 749,
+      "TF-IDF+LR": 0.6667,
+      "Encodeur": 0.0181,
+      "Δ": -0.6486,
+      "IC95 Δ": [
+        -0.6739,
+        -0.6226
+      ],
+      "verdict": "baseline meilleure"
+    }
+  ]
+}

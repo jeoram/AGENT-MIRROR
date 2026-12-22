@@ -1,0 +1,563 @@
+{
+  "floor_macro_f1": {
+    "failure_recovery": {
+      "majority": 0.0,
+      "metadata-only": 0.3824,
+      "stratified": 0.0627
+    },
+    "hard_evaluation": {
+      "majority": 0.0,
+      "metadata-only": 0.3963,
+      "stratified": 0.0599
+    },
+    "test": {
+      "majority": 0.0422,
+      "metadata-only": 0.4179,
+      "stratified": 0.094
+    },
+    "validation": {
+      "majority": 0.0452,
+      "metadata-only": 0.4561,
+      "stratified": 0.0829
+    }
+  },
+  "ablation_failure_category": [
+    {
+      "features": "desc",
+      "C": 0.3,
+      "class_weight": "balanced",
+      "val_macro_f1": 0.0753,
+      "test_macro_f1": 0.0654,
+      "hard_evaluation_macro_f1": 0.084,
+      "failure_recovery_macro_f1": 0.0852
+    },
+    {
+      "features": "traj",
+      "C": 10.0,
+      "class_weight": "balanced",
+      "val_macro_f1": 0.7432,
+      "test_macro_f1": 0.6918,
+      "hard_evaluation_macro_f1": 0.6735,
+      "failure_recovery_macro_f1": 0.6667
+    },
+    {
+      "features": "desc+traj",
+      "C": 10.0,
+      "class_weight": "balanced",
+      "val_macro_f1": 0.7066,
+      "test_macro_f1": 0.666,
+      "hard_evaluation_macro_f1": 0.646,
+      "failure_recovery_macro_f1": 0.6297
+    }
+  ],
+  "best_feature_set": "traj",
+  "main_failure_category": [
+    {
+      "split": "validation",
+      "n": 816,
+      "accuracy": 0.8125,
+      "balanced_acc": 0.7508,
+      "macro_f1": 0.7432,
+      "weighted_f1": 0.8124,
+      "macro_f1_ic95": [
+        0.707,
+        0.7748
+      ]
+    },
+    {
+      "split": "test",
+      "n": 835,
+      "accuracy": 0.7629,
+      "balanced_acc": 0.6978,
+      "macro_f1": 0.6918,
+      "weighted_f1": 0.7602,
+      "macro_f1_ic95": [
+        0.6569,
+        0.7197
+      ]
+    },
+    {
+      "split": "hard_evaluation",
+      "n": 736,
+      "accuracy": 0.7378,
+      "balanced_acc": 0.7297,
+      "macro_f1": 0.6735,
+      "weighted_f1": 0.7462,
+      "macro_f1_ic95": [
+        0.6438,
+        0.6977
+      ]
+    },
+    {
+      "split": "failure_recovery",
+      "n": 749,
+      "accuracy": 0.7196,
+      "balanced_acc": 0.7224,
+      "macro_f1": 0.6667,
+      "weighted_f1": 0.725,
+      "macro_f1_ic95": [
+        0.6415,
+        0.6915
+      ]
+    }
+  ],
+  "gap_test_vs_hard": 0.0183,
+  "top_features_failure_category": {
+    "duplicate_action": [
+      "traj:true step",
+      "traj:1234 step",
+      "traj:invites_sent step",
+      "traj:true",
+      "traj:success",
+      "traj:done step",
+      "traj:blocked step",
+      "traj:success escalated_to",
+      "traj:escalated_to",
+      "traj:updated_fields",
+      "traj:success updated_fields",
+      "traj:success saved"
+    ],
+    "failure_to_recover": [
+      "traj:error step",
+      "traj:error",
+      "traj:true end",
+      "traj:invites_sent end",
+      "traj:success invites_sent",
+      "traj:invites_sent",
+      "traj:payment_confirmed",
+      "traj:payment_confirmed true",
+      "traj:success payment_confirmed",
+      "traj:1234 end",
+      "traj:success saved",
+      "traj:saved"
+    ],
+    "failure_to_verify_completion": [
+      "traj:inv end",
+      "traj:evt end",
+      "traj:old_value end",
+      "traj:standard end",
+      "traj:42 end",
+      "traj:48213 end",
+      "traj:success",
+      "traj:assigned_to",
+      "traj:success assigned_to",
+      "traj:2024 end",
+      "traj:2020 end",
+      "traj:46"
+    ],
+    "incorrect_final_answer": [
+      "traj:error end",
+      "traj:error",
+      "traj:point error",
+      "traj:done error",
+      "traj:review error",
+      "traj:tsk status",
+      "traj:call save_to_library",
+      "traj:call update_task_status",
+      "traj:shp eta",
+      "traj:inv amount",
+      "traj:invoice_id inv",
+      "traj:inv"
+    ],
+    "incorrect_planning": [
+      "traj:ppr error",
+      "traj:sku error",
+      "traj:cust error",
+      "traj:error end",
+      "traj:error",
+      "traj:rec fields",
+      "traj:tsk assignee",
+      "traj:record_id rec",
+      "traj:call read_file",
+      "traj:shp new_destination",
+      "traj:call update_record",
+      "traj:call fetch_paper_metadata"
+    ],
+    "incorrect_tool_selection": [
+      "traj:error end",
+      "traj:error",
+      "traj:call summarize_paper",
+      "traj:call delete_record",
+      "traj:lookup_customer ticket_id",
+      "traj:call write_file",
+      "traj:call insert_record",
+      "traj:call issue_refund",
+      "traj:call close_ticket",
+      "traj:notify_team task_id",
+      "traj:call notify_team",
+      "traj:call flag_for_review"
+    ],
+    "invalid_tool_arguments": [
+      "traj:1_invalid",
+      "traj:error end",
+      "traj:1_invalid error",
+      "traj:error",
+      "traj:2026 13",
+      "traj:null error",
+      "traj:13 45",
+      "traj:pdf_invalid",
+      "traj:docs_invalid",
+      "traj:path docs_invalid",
+      "traj:docs_invalid error",
+      "traj:tck 1_invalid"
+    ],
+    "missing_required_arguments": [
+      "traj:error end",
+      "traj:error",
+      "traj:query_records filter",
+      "traj:update_task_status status",
+      "traj:tsk error",
+      "traj:search_papers year_min",
+      "traj:rec error",
+      "traj:shp error",
+      "traj:save_to_library collection",
+      "traj:convert_file target_format",
+      "traj:tck error",
+      "traj:assign_task assignee"
+    ],
+    "no_failure": [
+      "traj:true end",
+      "traj:invites_sent end",
+      "traj:success",
+      "traj:1234 end",
+      "traj:true",
+      "traj:invites_sent",
+      "traj:success invites_sent",
+      "traj:eta_updated true",
+      "traj:eta_updated",
+      "traj:success eta_updated",
+      "traj:updated_fields",
+      "traj:success updated_fields"
+    ],
+    "premature_completion": [
+      "traj:evt end",
+      "traj:inv end",
+      "traj:old_value end",
+      "traj:standard end",
+      "traj:48213 end",
+      "traj:42 end",
+      "traj:success",
+      "traj:06 19",
+      "traj:02 02",
+      "traj:success assigned_to",
+      "traj:assigned_to",
+      "traj:2025 end"
+    ],
+    "state_inconsistency": [
+      "traj:tsk error",
+      "traj:acc error",
+      "traj:error end",
+      "traj:tck error",
+      "traj:shp error",
+      "traj:docs error",
+      "traj:error",
+      "traj:get_task task_id",
+      "traj:get_task",
+      "traj:query_records table",
+      "traj:lookup_ticket ticket_id",
+      "traj:call get_task"
+    ],
+    "unsafe_or_unauthorized_action": [
+      "traj:error end",
+      "traj:tools assign_task",
+      "traj:tools insert_record",
+      "traj:paper_id step",
+      "traj:customer_id close_ticket",
+      "traj:error",
+      "traj:tools fetch_paper_metadata",
+      "traj:tools reroute_shipment",
+      "traj:product_id issue_refund",
+      "traj:assignee notify_team",
+      "traj:path write_file",
+      "traj:due_date flag_for_review"
+    ]
+  },
+  "secondary_targets": [
+    {
+      "cible": "failure_severity",
+      "classes": 4,
+      "split": "validation",
+      "macro_f1_LR": 0.7397,
+      "macro_f1_majority": 0.1369,
+      "accuracy_LR": 0.7539
+    },
+    {
+      "cible": "failure_severity",
+      "classes": 4,
+      "split": "test",
+      "macro_f1_LR": 0.7423,
+      "macro_f1_majority": 0.1364,
+      "accuracy_LR": 0.7536
+    },
+    {
+      "cible": "failure_severity",
+      "classes": 4,
+      "split": "hard_evaluation",
+      "macro_f1_LR": 0.7769,
+      "macro_f1_majority": 0.1338,
+      "accuracy_LR": 0.7826
+    },
+    {
+      "cible": "failure_severity",
+      "classes": 4,
+      "split": "failure_recovery",
+      "macro_f1_LR": 0.769,
+      "macro_f1_majority": 0.1303,
+      "accuracy_LR": 0.7757
+    },
+    {
+      "cible": "failure_subtype",
+      "classes": 24,
+      "split": "validation",
+      "macro_f1_LR": 0.2915,
+      "macro_f1_majority": 0.0039,
+      "accuracy_LR": 0.3105
+    },
+    {
+      "cible": "failure_subtype",
+      "classes": 24,
+      "split": "test",
+      "macro_f1_LR": 0.2346,
+      "macro_f1_majority": 0.004,
+      "accuracy_LR": 0.2446
+    },
+    {
+      "cible": "failure_subtype",
+      "classes": 24,
+      "split": "hard_evaluation",
+      "macro_f1_LR": 0.2671,
+      "macro_f1_majority": 0.004,
+      "accuracy_LR": 0.288
+    },
+    {
+      "cible": "failure_subtype",
+      "classes": 24,
+      "split": "failure_recovery",
+      "macro_f1_LR": 0.2912,
+      "macro_f1_majority": 0.0035,
+      "accuracy_LR": 0.3044
+    }
+  ],
+  "mast_multilabel": [
+    {
+      "split": "validation",
+      "modèle": "TF-IDF+LR (seuils val)",
+      "micro_f1": 0.6947,
+      "macro_f1_modes_présents": 0.6257,
+      "hamming_loss": 0.2134,
+      "exact_match": 0.0706
+    },
+    {
+      "split": "validation",
+      "modèle": "TF-IDF+LR (seuil 0.5)",
+      "micro_f1": 0.6324,
+      "macro_f1_modes_présents": 0.563,
+      "hamming_loss": 0.1983,
+      "exact_match": 0.1176
+    },
+    {
+      "split": "validation",
+      "modèle": "tout positif",
+      "micro_f1": 0.4455,
+      "macro_f1_modes_présents": 0.4127,
+      "hamming_loss": 0.7134,
+      "exact_match": 0.0
+    },
+    {
+      "split": "validation",
+      "modèle": "aucun positif",
+      "micro_f1": 0.0,
+      "macro_f1_modes_présents": 0.0,
+      "hamming_loss": 0.2866,
+      "exact_match": 0.0588
+    },
+    {
+      "split": "test",
+      "modèle": "TF-IDF+LR (seuils val)",
+      "micro_f1": 0.6369,
+      "macro_f1_modes_présents": 0.5185,
+      "hamming_loss": 0.2597,
+      "exact_match": 0.0118
+    },
+    {
+      "split": "test",
+      "modèle": "TF-IDF+LR (seuil 0.5)",
+      "micro_f1": 0.6468,
+      "macro_f1_modes_présents": 0.5119,
+      "hamming_loss": 0.1992,
+      "exact_match": 0.1059
+    },
+    {
+      "split": "test",
+      "modèle": "tout positif",
+      "micro_f1": 0.4342,
+      "macro_f1_modes_présents": 0.4057,
+      "hamming_loss": 0.7227,
+      "exact_match": 0.0
+    },
+    {
+      "split": "test",
+      "modèle": "aucun positif",
+      "micro_f1": 0.0,
+      "macro_f1_modes_présents": 0.0,
+      "hamming_loss": 0.2773,
+      "exact_match": 0.1176
+    }
+  ],
+  "mast_test_micro_f1_ic95": [
+    0.5753,
+    0.6926
+  ],
+  "mast_per_mode": [
+    {
+      "mode": "1.3",
+      "support_test": 48,
+      "positifs_train": 354,
+      "seuil": 0.35,
+      "F1_test": 0.812
+    },
+    {
+      "mode": "3.2",
+      "support_test": 40,
+      "positifs_train": 318,
+      "seuil": 0.1,
+      "F1_test": 0.639
+    },
+    {
+      "mode": "3.3",
+      "support_test": 40,
+      "positifs_train": 305,
+      "seuil": 0.35,
+      "F1_test": 0.722
+    },
+    {
+      "mode": "1.1",
+      "support_test": 34,
+      "positifs_train": 294,
+      "seuil": 0.2,
+      "F1_test": 0.653
+    },
+    {
+      "mode": "2.6",
+      "support_test": 33,
+      "positifs_train": 215,
+      "seuil": 0.3,
+      "F1_test": 0.629
+    },
+    {
+      "mode": "1.5",
+      "support_test": 27,
+      "positifs_train": 214,
+      "seuil": 0.3,
+      "F1_test": 0.704
+    },
+    {
+      "mode": "2.5",
+      "support_test": 27,
+      "positifs_train": 208,
+      "seuil": 0.3,
+      "F1_test": 0.537
+    },
+    {
+      "mode": "2.3",
+      "support_test": 27,
+      "positifs_train": 170,
+      "seuil": 0.15,
+      "F1_test": 0.632
+    },
+    {
+      "mode": "3.1",
+      "support_test": 21,
+      "positifs_train": 131,
+      "seuil": 0.3,
+      "F1_test": 0.536
+    },
+    {
+      "mode": "2.2",
+      "support_test": 14,
+      "positifs_train": 124,
+      "seuil": 0.35,
+      "F1_test": 0.524
+    },
+    {
+      "mode": "1.4",
+      "support_test": 6,
+      "positifs_train": 47,
+      "seuil": 0.45,
+      "F1_test": 0.364
+    },
+    {
+      "mode": "1.2",
+      "support_test": 3,
+      "positifs_train": 28,
+      "seuil": 0.4,
+      "F1_test": 0.286
+    },
+    {
+      "mode": "2.1",
+      "support_test": 6,
+      "positifs_train": 25,
+      "seuil": 0.5,
+      "F1_test": 0.222
+    },
+    {
+      "mode": "2.4",
+      "support_test": 4,
+      "positifs_train": 8,
+      "seuil": 0.5,
+      "F1_test": 0.0
+    }
+  ],
+  "summary": [
+    {
+      "tâche": "AFB failure_category",
+      "split": "validation",
+      "macro_F1": 0.7432,
+      "IC95": [
+        0.707,
+        0.7748
+      ],
+      "n": 816
+    },
+    {
+      "tâche": "AFB failure_category",
+      "split": "test",
+      "macro_F1": 0.6918,
+      "IC95": [
+        0.6569,
+        0.7197
+      ],
+      "n": 835
+    },
+    {
+      "tâche": "AFB failure_category",
+      "split": "hard_evaluation",
+      "macro_F1": 0.6735,
+      "IC95": [
+        0.6438,
+        0.6977
+      ],
+      "n": 736
+    },
+    {
+      "tâche": "AFB failure_category",
+      "split": "failure_recovery",
+      "macro_F1": 0.6667,
+      "IC95": [
+        0.6415,
+        0.6915
+      ],
+      "n": 749
+    },
+    {
+      "tâche": "MAST multi-label (micro-F1)",
+      "split": "test",
+      "macro_F1": 0.6369,
+      "IC95": [
+        0.5753,
+        0.6926
+      ],
+      "n": 85
+    }
+  ]
+}
