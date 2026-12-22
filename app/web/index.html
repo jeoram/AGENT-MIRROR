@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AGENT MIRROR · diagnosing AI agent failures</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪞</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<!-- ============================================================ HEADER -->
+<header class="topbar">
+  <div class="brand">
+    <div class="logo"><span></span><span></span><span></span></div>
+    <div>
+      <h1>AGENT<b>MIRROR</b></h1>
+      <p>Diagnosing the reasoning failures of AI agents</p>
+    </div>
+  </div>
+  <div class="status">
+    <span class="pill" id="pill-model"><i class="dot"></i><span>connecting…</span></span>
+    <span class="pill mono" id="pill-features">—</span>
+    <span class="pill mono" id="pill-score">—</span>
+    <span class="pill mono" id="pill-latency">latency —</span>
+  </div>
+</header>
+
+<!-- ============================================================ PIPELINE -->
+<section class="pipeline" id="pipeline">
+  <div class="node"><b>01</b>Trace JSON</div><i></i>
+  <div class="node"><b>02</b><em>strict</em> view<small>no thoughts, no error messages</small></div><i></i>
+  <div class="node"><b>03</b>Normalization<small>IDs, dates, URLs masked</small></div><i></i>
+  <div class="node"><b>04</b>TF-IDF<small>uni + bigrams</small></div><i></i>
+  <div class="node"><b>05</b>Logistic regression<small>12 classes</small></div><i></i>
+  <div class="node out"><b>06</b>Diagnosis</div>
+</section>
+
+<main class="layout">
+  <!-- ========================================================== SCENARIOS -->
+  <aside class="panel scenarios">
+    <div class="panel-head"><span class="tag">01</span>Scenarios</div>
+    <ul id="examples"></ul>
+    <div class="hint">
+      <b>Try it live</b>
+      <p>✕ delete the last step → <em>stopped too early</em></p>
+      <p>⧉ copy a step → <em>repeated action</em></p>
+      <p>toggle SUCCESS / ERROR → the diagnosis changes</p>
+    </div>
+  </aside>
+
+  <!-- ========================================================== TRACE -->
+  <section class="panel trace">
+    <div class="panel-head">
+      <span class="tag">02</span>Agent trace
+      <span class="spacer"></span>
+      <span class="badge" id="badge-modified" hidden>✎ MODIFIED</span>
+      <button class="ghost" id="btn-reset" title="Back to the original trace">↺ Reset</button>
+    </div>
+
+    <div class="task">
+      <div class="task-label mono">TASK</div>
+      <div id="task" class="task-text"></div>
+      <div id="story" class="story"></div>
+      <div class="meta" id="meta"></div>
+    </div>
+
+    <div class="steps-head mono"><span id="step-count">0 steps</span><span>tool · arguments · result · response</span></div>
+    <div id="steps"></div>
+    <button class="add" id="btn-add">+ Add a step</button>
+  </section>
+
+  <!-- ========================================================== DIAGNOSTIC -->
+  <section class="panel diag">
+    <div class="panel-head"><span class="tag">03</span>Diagnosis<span class="spacer"></span>
+      <span class="mono dim" id="model-name"></span></div>
+
+    <div class="verdict" id="verdict">
+      <div class="scanline"></div>
+      <div class="ring">
+        <svg viewBox="0 0 120 120">
+          <circle class="track" cx="60" cy="60" r="52"/>
+          <circle class="arc" id="ring-arc" cx="60" cy="60" r="52"/>
+        </svg>
+        <div class="ring-text"><b id="conf">—</b><small>confidence</small></div>
+      </div>
+      <div class="verdict-text">
+        <div class="mono dim" id="v-label">waiting</div>
+        <h2 id="v-name">Analyzing…</h2>
+        <p id="v-expl"></p>
+      </div>
+    </div>
+
+    <div class="truth" id="truth" hidden></div>
+
+    <div class="block">
+      <div class="block-title mono">Model hypotheses · top 5</div>
+      <div id="bars"></div>
+    </div>
+
+    <div class="block">
+      <div class="block-title mono">Decisive cues in the trace</div>
+      <div id="terms" class="terms"></div>
+    </div>
+
+    <details class="block">
+      <summary class="block-title mono">Exact text seen by the model (strict view)</summary>
+      <pre id="model-input" class="terminal"></pre>
+    </details>
+
+    <div class="block">
+      <div class="block-title mono">HTTP log</div>
+      <ul id="log" class="log"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot mono">
+  AGENT MIRROR · TF-IDF + logistic regression trained on AgentFailureBench (strict view) ·
+  API : <code>GET /api/info</code> · <code>GET /api/examples</code> · <code>POST /api/diagnose</code>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

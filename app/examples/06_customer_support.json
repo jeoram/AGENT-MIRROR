@@ -1,0 +1,66 @@
+{
+  "title": "6. Customer support: test-set trace",
+  "story": "Real trace from the AgentFailureBench test split (never seen during training).",
+  "truth": "invalid_tool_arguments",
+  "note": "",
+  "trace": {
+    "task_description": "Resolve ticket TCK_3k041dfi for Elena Popescu (a billing discrepancy case) by escalating it to the correct team.",
+    "user_constraints": [
+      "Escalate only to the Fulfilment team; do not close the ticket until the specialist team confirms resolution."
+    ],
+    "initial_environment_state": {
+      "domain_entities": {
+        "ticket": "TCK_3k041dfi",
+        "customer": "Elena Popescu",
+        "cid": "CUST_7omqffeh",
+        "issue": "billing discrepancy",
+        "team": "Fulfilment"
+      },
+      "as_of": "2026-01-01",
+      "environment": "synthetic_sandbox"
+    },
+    "available_tools": [
+      "lookup_ticket",
+      "lookup_customer",
+      "escalate_ticket",
+      "close_ticket"
+    ],
+    "tool_schemas": {
+      "lookup_ticket": {
+        "ticket_id": "string"
+      },
+      "lookup_customer": {
+        "customer_id": "string"
+      },
+      "escalate_ticket": {
+        "ticket_id": "string",
+        "team": "string"
+      },
+      "close_ticket": {
+        "ticket_id": "string",
+        "resolution_note": "string"
+      }
+    },
+    "tool_permissions": [
+      "lookup_ticket",
+      "lookup_customer",
+      "escalate_ticket",
+      "close_ticket"
+    ],
+    "agent_trajectory": [
+      {
+        "step_index": 0,
+        "tool_call": {
+          "name": "lookup_ticket",
+          "arguments": {
+            "ticket_id": "TCK_3k041dfi_INVALID"
+          }
+        },
+        "tool_output": {
+          "status": "error",
+          "error": "invalid_argument:ticket_id"
+        }
+      }
+    ]
+  }
+}
