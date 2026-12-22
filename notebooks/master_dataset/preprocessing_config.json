@@ -1,0 +1,67 @@
+{
+  "random_seed": 42,
+  "max_chars": 24000,
+  "mast_split": [
+    0.8,
+    0.1,
+    0.1
+  ],
+  "main_view": "strict",
+  "views": [
+    "leaky",
+    "errors",
+    "strict"
+  ],
+  "anonymize_ids": true,
+  "drop_invisible": true,
+  "invisible_categories": [
+    "failure_to_follow_constraints",
+    "hallucinated_tool_output",
+    "incorrect_interpretation_of_tool_results"
+  ],
+  "step_marker": "[STEP i] (i depuis 0)",
+  "rules": [
+    "ansi",
+    "email",
+    "secret",
+    "url",
+    "uuid",
+    "timestamp",
+    "memaddr",
+    "hex"
+  ],
+  "columns": [
+    "uid",
+    "source",
+    "taxonomy",
+    "split",
+    "orig_split",
+    "group_id",
+    "domain",
+    "framework",
+    "difficulty",
+    "task_description",
+    "trajectory_text",
+    "text_model",
+    "text_errors",
+    "text_leaky",
+    "n_steps",
+    "n_chars",
+    "n_tokens_est",
+    "has_failure",
+    "failure_category",
+    "failure_subtype",
+    "failure_severity",
+    "failure_step_idx",
+    "failure_explanation",
+    "mast_modes",
+    "is_synthetic",
+    "corrected_text",
+    "text_hash",
+    "view_hash",
+    "failure_category_id",
+    "failure_subtype_id",
+    "failure_severity_id",
+    "mast_modes_multihot"
+  ]
+}

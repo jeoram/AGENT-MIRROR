@@ -1,0 +1,5 @@
+corpus,tokens,vocabulaire,TTR,hapax_pct
+AF task_description,39416,1510,0.0383,69.2
+AF agent_trajectory,33828,1242,0.0367,19.9
+AF failure_explanation,30671,146,0.0048,0.0
+MAST trajectory,4026662,17550,0.0044,30.5

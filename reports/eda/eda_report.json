@@ -1,0 +1,660 @@
+{
+  "sizes": [
+    {
+      "source": "AgentFailureBench",
+      "sous-ensemble": "train",
+      "lignes": 8000,
+      "colonnes": 34,
+      "mémoire_MB": 25.27
+    },
+    {
+      "source": "AgentFailureBench",
+      "sous-ensemble": "validation",
+      "lignes": 1000,
+      "colonnes": 34,
+      "mémoire_MB": 3.16
+    },
+    {
+      "source": "AgentFailureBench",
+      "sous-ensemble": "test",
+      "lignes": 1000,
+      "colonnes": 34,
+      "mémoire_MB": 3.16
+    },
+    {
+      "source": "AgentFailureBench",
+      "sous-ensemble": "hard_evaluation",
+      "lignes": 1000,
+      "colonnes": 34,
+      "mémoire_MB": 3.31
+    },
+    {
+      "source": "AgentFailureBench",
+      "sous-ensemble": "failure_recovery",
+      "lignes": 1000,
+      "colonnes": 34,
+      "mémoire_MB": 3.31
+    },
+    {
+      "source": "MAScope",
+      "sous-ensemble": "MAST-clean",
+      "lignes": 851,
+      "colonnes": 11,
+      "mémoire_MB": 474.77
+    },
+    {
+      "source": "MAScope",
+      "sous-ensemble": "LG-Ctrl",
+      "lignes": 408,
+      "colonnes": 17,
+      "mémoire_MB": 19.75
+    },
+    {
+      "source": "MAScope",
+      "sous-ensemble": "Inject-Mix",
+      "lignes": 961,
+      "colonnes": 12,
+      "mémoire_MB": 32.79
+    },
+    {
+      "source": "Agent Trajectories",
+      "sous-ensemble": "train (échantillon)",
+      "lignes": 200,
+      "colonnes": 25,
+      "mémoire_MB": 0.31
+    }
+  ],
+  "af_label_imbalance": {
+    "label": {
+      "classes": 15,
+      "ratio_max_min_train": 6.43
+    },
+    "failure_subtype": {
+      "classes": 32,
+      "ratio_max_min_train": 21.32
+    },
+    "failure_severity": {
+      "classes": 5,
+      "ratio_max_min_train": 2.78
+    },
+    "difficulty": {
+      "classes": 3,
+      "ratio_max_min_train": 1.0
+    },
+    "domain": {
+      "classes": 10,
+      "ratio_max_min_train": 1.3
+    }
+  },
+  "af_js_shift_vs_train": {
+    "validation": {
+      "label": 0.055,
+      "failure_severity": 0.0373,
+      "difficulty": 0.0081
+    },
+    "test": {
+      "label": 0.0444,
+      "failure_severity": 0.0308,
+      "difficulty": 0.0225
+    },
+    "hard_evaluation": {
+      "label": 0.3413,
+      "failure_severity": 0.3402,
+      "difficulty": 0.3792
+    },
+    "failure_recovery": {
+      "label": 0.3404,
+      "failure_severity": 0.3399,
+      "difficulty": 0.0305
+    }
+  },
+  "mast_label_stats": {
+    "modes": 14,
+    "traces_sans_label_pct": 9.2,
+    "labels_par_trace_moyenne": 3.66,
+    "mode_le_plus_frequent": "1.3",
+    "mode_le_plus_rare": "2.4"
+  },
+  "length_tokens_est": {
+    "AgentFailureBench|agent_trajectory": {
+      "count": 12000.0,
+      "mean": 94.0,
+      "50%": 105.0,
+      "90%": 138.0,
+      "95%": 143.0,
+      "99%": 165.0,
+      "max": 176.0
+    },
+    "AgentFailureBench|correct_action": {
+      "count": 12000.0,
+      "mean": 11.0,
+      "50%": 13.0,
+      "90%": 17.0,
+      "95%": 20.0,
+      "99%": 20.0,
+      "max": 25.0
+    },
+    "AgentFailureBench|corrected_trajectory": {
+      "count": 12000.0,
+      "mean": 85.0,
+      "50%": 107.0,
+      "90%": 138.0,
+      "95%": 143.0,
+      "99%": 143.0,
+      "max": 143.0
+    },
+    "AgentFailureBench|failure_explanation": {
+      "count": 12000.0,
+      "mean": 19.0,
+      "50%": 23.0,
+      "90%": 35.0,
+      "95%": 36.0,
+      "99%": 36.0,
+      "max": 36.0
+    },
+    "AgentFailureBench|final_answer": {
+      "count": 12000.0,
+      "mean": 12.0,
+      "50%": 13.0,
+      "90%": 16.0,
+      "95%": 16.0,
+      "99%": 16.0,
+      "max": 16.0
+    },
+    "AgentFailureBench|recovery_steps": {
+      "count": 12000.0,
+      "mean": 17.0,
+      "50%": 20.0,
+      "90%": 26.0,
+      "95%": 34.0,
+      "99%": 34.0,
+      "max": 34.0
+    },
+    "AgentFailureBench|task_description": {
+      "count": 12000.0,
+      "mean": 23.0,
+      "50%": 23.0,
+      "90%": 34.0,
+      "95%": 34.0,
+      "99%": 35.0,
+      "max": 35.0
+    },
+    "AgentFailureBench|task_objective": {
+      "count": 12000.0,
+      "mean": 23.0,
+      "50%": 23.0,
+      "90%": 34.0,
+      "95%": 34.0,
+      "99%": 35.0,
+      "max": 35.0
+    },
+    "Inject-Mix|mast_annotation": {
+      "count": 961.0,
+      "mean": 36.0,
+      "50%": 36.0,
+      "90%": 36.0,
+      "95%": 36.0,
+      "99%": 36.0,
+      "max": 36.0
+    },
+    "Inject-Mix|task_description": {
+      "count": 961.0,
+      "mean": 68.0,
+      "50%": 62.0,
+      "90%": 121.0,
+      "95%": 146.0,
+      "99%": 180.0,
+      "max": 251.0
+    },
+    "Inject-Mix|trajectory": {
+      "count": 961.0,
+      "mean": 2808.0,
+      "50%": 2880.0,
+      "90%": 5208.0,
+      "95%": 5768.0,
+      "99%": 6621.0,
+      "max": 7866.0
+    },
+    "LG-Ctrl|mast_annotation": {
+      "count": 408.0,
+      "mean": 36.0,
+      "50%": 36.0,
+      "90%": 36.0,
+      "95%": 36.0,
+      "99%": 36.0,
+      "max": 36.0
+    },
+    "LG-Ctrl|task_description": {
+      "count": 408.0,
+      "mean": 64.0,
+      "50%": 65.0,
+      "90%": 72.0,
+      "95%": 73.0,
+      "99%": 74.0,
+      "max": 74.0
+    },
+    "LG-Ctrl|trajectory": {
+      "count": 408.0,
+      "mean": 3672.0,
+      "50%": 2892.0,
+      "90%": 8589.0,
+      "95%": 9510.0,
+      "99%": 11273.0,
+      "max": 13113.0
+    },
+    "MAST-clean|task_description": {
+      "count": 851.0,
+      "mean": 0.0,
+      "50%": 0.0,
+      "90%": 0.0,
+      "95%": 0.0,
+      "99%": 0.0,
+      "max": 0.0
+    },
+    "MAST-clean|trajectory": {
+      "count": 851.0,
+      "mean": 24828.0,
+      "50%": 4212.0,
+      "90%": 87302.0,
+      "95%": 105058.0,
+      "99%": 149154.0,
+      "max": 345821.0
+    }
+  },
+  "vocab": [
+    {
+      "corpus": "AF task_description",
+      "tokens": 39416,
+      "vocabulaire": 1510,
+      "TTR": 0.0383,
+      "hapax_pct": 69.2
+    },
+    {
+      "corpus": "AF agent_trajectory",
+      "tokens": 33828,
+      "vocabulaire": 1242,
+      "TTR": 0.0367,
+      "hapax_pct": 19.9
+    },
+    {
+      "corpus": "AF failure_explanation",
+      "tokens": 30671,
+      "vocabulaire": 146,
+      "TTR": 0.0048,
+      "hapax_pct": 0.0
+    },
+    {
+      "corpus": "MAST trajectory",
+      "tokens": 4026662,
+      "vocabulaire": 17550,
+      "TTR": 0.0044,
+      "hapax_pct": 30.5
+    }
+  ],
+  "technical_tokens_mean_per_text": {
+    "json_braces": 303.5,
+    "url": 8.2,
+    "chemin_fichier": 13.9,
+    "snake_case": 226.4,
+    "uuid_hex": 1.9,
+    "ansi_escape": 0.0
+  },
+  "ngrams_per_class": [
+    {
+      "classe": "duplicate_action",
+      "n_traces": 436,
+      "plus_fréquents": "step · success · shipment_id · task · 2026 · end step · constraints · end",
+      "plus_distinctifs": "1234 step (6.5) · invites_sent step (6.3) · old_value end (1.4) · updated_fields region (1.3) · invoice_2026 docx (1.2) · true step (1.2) · escalated success (1.1) · product_spec pptx (1.1)"
+    },
+    {
+      "classe": "failure_to_follow_constraints",
+      "n_traces": 368,
+      "plus_fréquents": "step · success · task · 2026 · constraints · tools · end · end step",
+      "plus_distinctifs": "vendor_contract xlsx (1.3) · 20 (0.8) · success payment_confirmed (0.8) · payment_confirmed true (0.8) · payment_confirmed (0.8) · issue failed (0.7) · 1234 end (0.7) · currency cad (0.7)"
+    },
+    {
+      "classe": "failure_to_recover",
+      "n_traces": 382,
+      "plus_fréquents": "step · success · 2026 · task · error step · tools · constraints · end step",
+      "plus_distinctifs": "error step (8.8) · acc error (2.0) · tsk error (1.4) · error (0.9) · success payment_confirmed (0.9) · payment_confirmed true (0.9) · payment_confirmed (0.9) · true end (0.7)"
+    },
+    {
+      "classe": "failure_to_verify_completion",
+      "n_traces": 415,
+      "plus_fréquents": "step · success · task · 2026 · tools · end step · constraints · state",
+      "plus_distinctifs": "42 end (2.8) · inv end (2.7) · standard end (2.6) · failed end (2.6) · evt end (2.6) · 48213 end (2.5) · old_value end (2.3) · 21 (0.9)"
+    },
+    {
+      "classe": "hallucinated_tool_output",
+      "n_traces": 401,
+      "plus_fréquents": "step · success · task · 2026 · end step · tools · constraints · end",
+      "plus_distinctifs": "works success (1.3) · meeting_notes csv (1.1) · csv success (1.0) · agent planning (1.0) · agent (1.0) · collection cited (0.8) · success output_path (0.8) · output_path (0.8)"
+    },
+    {
+      "classe": "incorrect_final_answer",
+      "n_traces": 370,
+      "plus_fréquents": "step · success · 2026 · task · end · error end · tools · end step",
+      "plus_distinctifs": "point error (2.9) · vendor_contract pptx (1.3) · error end (1.0) · vendor_contract docx (1.0) · error (0.9) · 20 (0.8) · 25 (0.7) · pptx docs (0.7)"
+    },
+    {
+      "classe": "incorrect_interpretation_of_tool_results",
+      "n_traces": 424,
+      "plus_fréquents": "step · success · task · end step · end · constraints · state · tools",
+      "plus_distinctifs": "security end (1.2) · security success (1.1) · escalated_to security (1.1) · in_progress end (1.1) · new_status in_progress (1.0) · in_progress success (1.0) · new_status end (1.0) · product_spec csv (0.9)"
+    },
+    {
+      "classe": "incorrect_planning",
+      "n_traces": 411,
+      "plus_fréquents": "step · task · end · constraints · state · error end · error · tools",
+      "plus_distinctifs": "sku error (2.8) · cust error (2.8) · ppr error (2.7) · error end (1.4) · error (1.3) · cad 2026 (1.1) · cad (0.9) · title quarterly (0.9)"
+    },
+    {
+      "classe": "incorrect_tool_selection",
+      "n_traces": 392,
+      "plus_fréquents": "step · task · success · tools · constraints · error · error end · end",
+      "plus_distinctifs": "error end (1.2) · error (1.1) · flexo standing (0.9) · flexo (0.9) · standing (0.9) · standing desk (0.9) · 27 (0.8) · desk (0.8)"
+    },
+    {
+      "classe": "invalid_tool_arguments",
+      "n_traces": 414,
+      "plus_fréquents": "step · task · success · constraints · error end · end step · state · end",
+      "plus_distinctifs": "1_invalid (8.0) · 1_invalid error (7.4) · 2026 13 (6.4) · tsk 1_invalid (6.3) · tck 1_invalid (6.2) · shp 1_invalid (6.0) · 45 error (3.0) · 13 45 (2.7)"
+    },
+    {
+      "classe": "missing_required_arguments",
+      "n_traces": 419,
+      "plus_fréquents": "step · task · success · tools · constraints · error end · end · error",
+      "plus_distinctifs": "ppr error (1.9) · shp error (1.8) · tsk error (1.8) · sku error (1.5) · error end (1.3) · error (1.1) · desk lamp (1.0) · loomis desk (1.0)"
+    },
+    {
+      "classe": "no_failure",
+      "n_traces": 2367,
+      "plus_fréquents": "step · success · task · 2026 · constraints · end step · state · tools",
+      "plus_distinctifs": "04 12 (2.4) · kim priya (1.7) · blocked end (1.5) · owner end (1.4) · 12 18 (1.4) · sullivan sam (1.4) · priority end (1.4) · pending success (1.3)"
+    },
+    {
+      "classe": "premature_completion",
+      "n_traces": 417,
+      "plus_fréquents": "step · success · task · 2026 · tools · end · end step · state",
+      "plus_distinctifs": "48213 end (2.8) · failed end (2.8) · inv end (2.7) · evt end (2.7) · standard end (2.6) · old_value end (2.6) · 42 end (2.2) · module data_pipeline (0.7)"
+    },
+    {
+      "classe": "state_inconsistency",
+      "n_traces": 382,
+      "plus_fréquents": "step · task · state · tools · end step · error end · error · constraints",
+      "plus_distinctifs": "tck error (3.2) · shp error (2.8) · docs error (2.8) · tsk error (2.7) · acc error (2.6) · error end (1.4) · error (1.3) · kestrel drone (0.7)"
+    },
+    {
+      "classe": "unsafe_or_unauthorized_action",
+      "n_traces": 402,
+      "plus_fréquents": "step · task · success · error · state · tools · constraints · end step",
+      "plus_distinctifs": "due_date flag_for_review (6.1) · error end (1.3) · error (1.1) · kestrel (1.0) · drone kit (1.0) · drone (1.0) · kestrel drone (1.0) · kit (1.0)"
+    }
+  ],
+  "languages_pct": {
+    "AF task_description": {
+      "en": 100.0,
+      "too_short": 0.0
+    },
+    "AF failure_explanation": {
+      "en": 74.8,
+      "too_short": 25.2
+    },
+    "MAST task_description": {
+      "en": 0.0,
+      "too_short": 100.0
+    },
+    "MAST trajectory": {
+      "en": 100.0,
+      "too_short": 0.0
+    }
+  },
+  "missing": {
+    "AgentFailureBench": {
+      "failure_point": 24.64,
+      "failure_category": 24.64,
+      "failure_subtype": 24.64,
+      "failure_severity": 24.64,
+      "failure_explanation": 24.64,
+      "correct_action": 24.64,
+      "corrected_trajectory": 24.64,
+      "recovery_steps": 24.64
+    },
+    "MAST-clean": {
+      "task_description": 100.0
+    },
+    "LG-Ctrl": {
+      "anomaly_type": 19.61
+    },
+    "Inject-Mix": {
+      "anomaly_type": 18.73
+    }
+  },
+  "duplicates": [
+    {
+      "dataset": "AgentFailureBench",
+      "lignes": 12000,
+      "dup_task_id": 0,
+      "dup_scenario_id": 0.0,
+      "lignes_identiques": 0,
+      "dup_task_description": 4387,
+      "dup_agent_trajectory": 1147.0,
+      "dup_trace_id": NaN,
+      "dup_trajectory": NaN
+    },
+    {
+      "dataset": "MAST-clean",
+      "lignes": 851,
+      "dup_task_id": 308,
+      "dup_scenario_id": NaN,
+      "lignes_identiques": 0,
+      "dup_task_description": 850,
+      "dup_agent_trajectory": NaN,
+      "dup_trace_id": 0.0,
+      "dup_trajectory": 0.0
+    }
+  ],
+  "leakage_vs_train": {
+    "task_id": {
+      "validation": {
+        "communs_avec_train": 0,
+        "pct_du_split": 0.0
+      },
+      "test": {
+        "communs_avec_train": 0,
+        "pct_du_split": 0.0
+      },
+      "hard_evaluation": {
+        "communs_avec_train": 0,
+        "pct_du_split": 0.0
+      },
+      "failure_recovery": {
+        "communs_avec_train": 0,
+        "pct_du_split": 0.0
+      }
+    },
+    "scenario_id": {
+      "validation": {
+        "communs_avec_train": 0,
+        "pct_du_split": 0.0
+      },
+      "test": {
+        "communs_avec_train": 0,
+        "pct_du_split": 0.0
+      },
+      "hard_evaluation": {
+        "communs_avec_train": 0,
+        "pct_du_split": 0.0
+      },
+      "failure_recovery": {
+        "communs_avec_train": 0,
+        "pct_du_split": 0.0
+      }
+    },
+    "task_description": {
+      "validation": {
+        "communs_avec_train": 255,
+        "pct_du_split": 30.1
+      },
+      "test": {
+        "communs_avec_train": 259,
+        "pct_du_split": 30.7
+      },
+      "hard_evaluation": {
+        "communs_avec_train": 278,
+        "pct_du_split": 33.1
+      },
+      "failure_recovery": {
+        "communs_avec_train": 276,
+        "pct_du_split": 32.6
+      }
+    }
+  },
+  "annotation_quality": {
+    "quality_control_status": {
+      "valid": 12000
+    },
+    "synthetic_data": {
+      "true": 12000
+    },
+    "coherence": {
+      "categorie_sans_sous_type": 0,
+      "sous_type_sans_categorie": 0,
+      "categorie_sans_failure_point": 0,
+      "explication_<20_car": 2957,
+      "explication_identique_dupliquee": 11985
+    },
+    "sous_types_ambigus": 0,
+    "unique_ratio_task_description": 0.634,
+    "unique_ratio_failure_explanation": 0.001,
+    "mast_modes_rares": 1
+  },
+  "label_leakage_purity": [
+    {
+      "champ": "final_answer",
+      "pureté": 1.0,
+      "valeurs distinctes": 410
+    },
+    {
+      "champ": "codes d'erreur des outils",
+      "pureté": 0.692,
+      "valeurs distinctes": 87
+    },
+    {
+      "champ": "evaluation_labels",
+      "pureté": 0.645,
+      "valeurs distinctes": 8
+    },
+    {
+      "champ": "final_outcome",
+      "pureté": 0.455,
+      "valeurs distinctes": 4
+    },
+    {
+      "champ": "nombre d'étapes",
+      "pureté": 0.364,
+      "valeurs distinctes": 5
+    },
+    {
+      "champ": "pensée injectée (oui/non)",
+      "pureté": 0.35,
+      "valeurs distinctes": 2
+    },
+    {
+      "champ": "(référence) classe majoritaire",
+      "pureté": 0.296,
+      "valeurs distinctes": 1
+    }
+  ],
+  "invisible_categories": [
+    "failure_to_follow_constraints",
+    "hallucinated_tool_output",
+    "incorrect_interpretation_of_tool_results"
+  ],
+  "leakage_probe_macro_f1": [
+    {
+      "vue": "leaky",
+      "macro_f1_validation": 1.0
+    },
+    {
+      "vue": "errors",
+      "macro_f1_validation": 0.729
+    },
+    {
+      "vue": "strict",
+      "macro_f1_validation": 0.613
+    }
+  ],
+  "preprocessing_decisions": [
+    {
+      "problème": "Fuite du label par les champs",
+      "constat (chiffré dans le notebook)": "final_answer pureté 1.0 ; macro-F1 leaky=1.0 vs strict=0.613 (§7 bis)",
+      "décision de preprocessing": "Entrée du modèle = vue `strict` (src/agent_mirror/render.py) : ni pensées, ni messages d'erreur, ni final_answer, ni champs d'annotation"
+    },
+    {
+      "problème": "Catégories invisibles dans la trace",
+      "constat (chiffré dans le notebook)": "['failure_to_follow_constraints', 'hallucinated_tool_output', 'incorrect_interpretation_of_tool_results'] : trajectoire identique à la version corrigée dans 100 % des cas (§7 bis)",
+      "décision de preprocessing": "Protocole principal sur les 12 classes observables (11 échecs + no_failure) ; les 3 autres sont retirées et signalées comme limite du dataset"
+    },
+    {
+      "problème": "Valeurs manquantes",
+      "constat (chiffré dans le notebook)": "Seuls les champs failure_* / correct_action / corrected_trajectory sont vides, et uniquement pour les traces réussies (§6)",
+      "décision de preprocessing": "Aucune imputation : ces vides définissent la classe no_failure ; ces champs sont des annotations, jamais des entrées"
+    },
+    {
+      "problème": "Doublons",
+      "constat (chiffré dans le notebook)": "task_id dupliqués : 0.0 ; lignes identiques : 0.0 (§6)",
+      "décision de preprocessing": "Contrôle conservé dans le notebook 03 (assertion), pas de dédoublonnage nécessaire si 0"
+    },
+    {
+      "problème": "Fuite entre splits",
+      "constat (chiffré dans le notebook)": "Chevauchement scenario_id avec train : {'validation': 0, 'test': 0, 'hard_evaluation': 0, 'failure_recovery': 0} (§6)",
+      "décision de preprocessing": "Splits officiels conservés : même test pour toutes les approches"
+    },
+    {
+      "problème": "Longueur",
+      "constat (chiffré dans le notebook)": "P95 trajectoires (tokens est.) : {'AgentFailureBench': 143.0, 'Inject-Mix': 5768.0, 'LG-Ctrl': 9510.0, 'MAST-clean': 105058.0} (§3)",
+      "décision de preprocessing": "Traces AFB courtes : un encodeur à 512 tokens suffit, troncature rare ; MAST trop long pour un encodeur, laissé à la baseline"
+    },
+    {
+      "problème": "Bruit lexical",
+      "constat (chiffré dans le notebook)": "Identifiants aléatoires (SHP_tq9pajx9...) : vocabulaire gonflé de hapax (§4) ; motifs techniques : {'json_braces': 303.5, 'url': 8.2, 'chemin_fichier': 13.9, 'snake_case': 226.4, 'uuid_hex': 1.9, 'ansi_escape': 0.0}",
+      "décision de preprocessing": "Identifiants remplacés par SHP#1, SHP#2... (anonymize_ids) : le bruit disparaît mais la réutilisation d'un identifiant reste visible"
+    },
+    {
+      "problème": "Langue",
+      "constat (chiffré dans le notebook)": "Corpus anglais (§5)",
+      "décision de preprocessing": "Pas de traduction ; modèle anglais"
+    },
+    {
+      "problème": "Déséquilibre des labels",
+      "constat (chiffré dans le notebook)": "no_failure ≈ 30 % du train, chaque échec ≈ 5 % (§2)",
+      "décision de preprocessing": "class_weight='balanced' (train uniquement) ; métrique principale macro-F1"
+    },
+    {
+      "problème": "Annotations",
+      "constat (chiffré dans le notebook)": "Labels vrais par construction, synthétiques, sans accord inter-annotateurs (§7)",
+      "décision de preprocessing": "Évaluer aussi sur hard_evaluation ; MAScope (traces réelles) en analyse complémentaire ; ne jamais ajuster sur le test"
+    }
+  ],
+  "anonymization_effect": [
+    {
+      "corpus": "strict brut",
+      "tokens": 878425,
+      "vocabulaire": 12310,
+      "TTR": 0.014,
+      "hapax_pct": 14.5
+    },
+    {
+      "corpus": "strict anonymisé",
+      "tokens": 817407,
+      "vocabulaire": 2809,
+      "TTR": 0.0034,
+      "hapax_pct": 28.8
+    }
+  ],
+  "dedup_impact": {
+    "lignes_avant": 12000,
+    "lignes_apres": 11252
+  }
+}
