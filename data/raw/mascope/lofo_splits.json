@@ -1,0 +1,32 @@
+{
+  "description": "Leave-one-framework-out splits for the 851 rows in MAST-clean. Each fold identifies two training frameworks and one held-out test framework.",
+  "splits": {
+    "held_out_ChatDev": {
+      "train_frameworks": [
+        "Magentic",
+        "MetaGPT"
+      ],
+      "test_framework": "ChatDev",
+      "test_topology": "Layered",
+      "n_test": 256
+    },
+    "held_out_Magentic": {
+      "train_frameworks": [
+        "ChatDev",
+        "MetaGPT"
+      ],
+      "test_framework": "Magentic",
+      "test_topology": "Centralized",
+      "n_test": 165
+    },
+    "held_out_MetaGPT": {
+      "train_frameworks": [
+        "ChatDev",
+        "Magentic"
+      ],
+      "test_framework": "MetaGPT",
+      "test_topology": "Shared Message Pool",
+      "n_test": 430
+    }
+  }
+}

@@ -1,0 +1,10 @@
+source,sous-ensemble,lignes,rôle
+AgentFailureBench,train,8000,principal (entraînement + évaluation)
+AgentFailureBench,validation,1000,principal (entraînement + évaluation)
+AgentFailureBench,test,1000,principal (entraînement + évaluation)
+AgentFailureBench,hard_evaluation,1000,principal (entraînement + évaluation)
+AgentFailureBench,failure_recovery,1000,principal (entraînement + évaluation)
+MAScope,MAST-clean,851,complémentaire (traces réelles)
+MAScope,LG-Ctrl,408,complémentaire (traces réelles)
+MAScope,Inject-Mix,961,complémentaire (traces réelles)
+agent_trajectories,échantillon,200,optionnel (catalogue d'outils)

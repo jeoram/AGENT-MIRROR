@@ -1,0 +1,8 @@
+champ,pureté,valeurs distinctes
+final_answer,1.0,410
+codes d'erreur des outils,0.692,87
+evaluation_labels,0.645,8
+final_outcome,0.455,4
+nombre d'étapes,0.364,5
+pensée injectée (oui/non),0.35,2
+(référence) classe majoritaire,0.296,1

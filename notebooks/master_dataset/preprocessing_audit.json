@@ -1,0 +1,154 @@
+{
+  "invisible_categories": [
+    "failure_to_follow_constraints",
+    "hallucinated_tool_output",
+    "incorrect_interpretation_of_tool_results"
+  ],
+  "aux_schema": {
+    "lg_ctrl": {
+      "trajectory": "trajectory",
+      "description": "task_description",
+      "id": "trace_id",
+      "meta_cols": [
+        "trace_id",
+        "framework",
+        "guo_topology",
+        "task_id",
+        "llm_name",
+        "benchmark_name",
+        "trace_len",
+        "anomaly_type",
+        "anomaly_injected",
+        "complexity",
+        "task_type",
+        "task_subtype",
+        "iteration_count",
+        "note"
+      ]
+    },
+    "inject_mix": {
+      "trajectory": "trajectory",
+      "description": "task_description",
+      "id": "trace_id",
+      "meta_cols": [
+        "trace_id",
+        "framework",
+        "guo_topology",
+        "task_id",
+        "llm_name",
+        "benchmark_name",
+        "trace_len",
+        "anomaly_type",
+        "note"
+      ]
+    }
+  },
+  "rows_built": {
+    "agent_failure_bench": 12000,
+    "inject_mix": 961,
+    "lg_ctrl": 408,
+    "mast_clean": 851
+  },
+  "normalization_replacements": {
+    "timestamp": 74965,
+    "url": 17575,
+    "hex": 1166,
+    "uuid": 536,
+    "email": 467,
+    "memaddr": 43,
+    "secret": 2
+  },
+  "failure_step_idx_check": {
+    "avec_failure_step_idx_pct": 75.4,
+    "idx_min": 0,
+    "idx_max": 4,
+    "idx_>=_n_steps_pct": 14.41,
+    "idx_==_n_steps_pct": 14.41
+  },
+  "dropped_empty_trajectory": {},
+  "invisible_rows": {
+    "par_split": {
+      "failure_recovery": 205,
+      "hard_evaluation": 230,
+      "test": 155,
+      "train": 1193,
+      "validation": 146
+    },
+    "retirees": true
+  },
+  "dropped_duplicates": [
+    {
+      "source": "agent_failure_bench",
+      "split": "failure_recovery",
+      "n": 46
+    },
+    {
+      "source": "agent_failure_bench",
+      "split": "hard_evaluation",
+      "n": 34
+    },
+    {
+      "source": "agent_failure_bench",
+      "split": "test",
+      "n": 10
+    },
+    {
+      "source": "agent_failure_bench",
+      "split": "train",
+      "n": 455
+    },
+    {
+      "source": "agent_failure_bench",
+      "split": "validation",
+      "n": 38
+    },
+    {
+      "source": "lg_ctrl",
+      "split": "aux",
+      "n": 12
+    }
+  ],
+  "afb_vue_strict_ambigue": {
+    "textes": 65,
+    "lignes": 147
+  },
+  "group_leakage": {
+    "scenario_id_en_commun": 0,
+    "action": "aucune (splits officiels conservés)"
+  },
+  "cross_source_overlap_hashes": 0,
+  "mast_modes_train_positives": {
+    "1.1": 294,
+    "1.2": 28,
+    "1.3": 354,
+    "1.4": 47,
+    "1.5": 214,
+    "2.1": 25,
+    "2.2": 124,
+    "2.3": 170,
+    "2.4": 8,
+    "2.5": 208,
+    "2.6": 215,
+    "3.1": 131,
+    "3.2": 318,
+    "3.3": 305
+  },
+  "checks": {
+    "uid_uniques": true,
+    "aucune_trajectoire_vide": true,
+    "aucun_ansi_residuel": true,
+    "aucun_email_residuel_mast_aux": true,
+    "text_model_<=_MAX_CHARS": true,
+    "splits_valides": true,
+    "aucun_doublon_intra_source": true,
+    "mast_sans_fuite_de_groupe": true,
+    "afb_labels_complets": true,
+    "afb_classes_attendues": true,
+    "afb_no_failure_coherent": true,
+    "afb_vue_strict_sans_indices": true,
+    "afb_ids_anonymises": true,
+    "text_model_identique_a_src": true,
+    "aucune_trace_commune_train_eval": true
+  },
+  "tool_catalog": "indisponible"
+}

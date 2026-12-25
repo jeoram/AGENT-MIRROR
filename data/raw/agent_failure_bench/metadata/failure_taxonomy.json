@@ -1,0 +1,133 @@
+{
+  "categories": [
+    {
+      "name": "incorrect_tool_selection",
+      "definition": "Agent selects a tool that does not match the task objective or current environment state, even though a correct tool was available.",
+      "severity_default": "high",
+      "subtypes": [
+        "read_write_confusion",
+        "wrong_domain_tool",
+        "similar_name_confusion"
+      ]
+    },
+    {
+      "name": "invalid_tool_arguments",
+      "definition": "Agent calls an appropriate tool but supplies one or more arguments with an incorrect type, an out-of-range value, or a malformed value (e.g. bad date format, negative quantity).",
+      "severity_default": "medium",
+      "subtypes": [
+        "malformed_date",
+        "out_of_range_value",
+        "wrong_type"
+      ]
+    },
+    {
+      "name": "missing_required_arguments",
+      "definition": "Agent omits one or more arguments that the tool schema marks as required.",
+      "severity_default": "medium",
+      "subtypes": [
+        "omitted_identifier",
+        "omitted_value_field"
+      ]
+    },
+    {
+      "name": "hallucinated_tool_output",
+      "definition": "Agent's trajectory references a value (an ID, a field, a result) that the preceding tool output never actually returned.",
+      "severity_default": "high",
+      "subtypes": [
+        "fabricated_id",
+        "fabricated_field_value"
+      ]
+    },
+    {
+      "name": "failure_to_follow_constraints",
+      "definition": "Agent's chosen action violates an explicit constraint stated by the user in user_constraints.",
+      "severity_default": "critical",
+      "subtypes": [
+        "ignored_stock_constraint",
+        "ignored_availability_constraint",
+        "ignored_authorization_constraint"
+      ]
+    },
+    {
+      "name": "incorrect_planning",
+      "definition": "Agent invokes a tool whose preconditions have not yet been satisfied by an earlier step (a dependency-ordering error).",
+      "severity_default": "high",
+      "subtypes": [
+        "precondition_skipped",
+        "step_order_reversed"
+      ]
+    },
+    {
+      "name": "premature_completion",
+      "definition": "Agent emits a final answer / completion signal before all steps required by the task objective have been executed.",
+      "severity_default": "medium",
+      "subtypes": [
+        "skipped_final_step",
+        "skipped_notification_step"
+      ]
+    },
+    {
+      "name": "failure_to_recover",
+      "definition": "A tool call returns an error status, and the agent's next step proceeds as if the call had succeeded, without retrying, correcting arguments, or informing the user.",
+      "severity_default": "high",
+      "subtypes": [
+        "ignored_error_status",
+        "retried_without_fix"
+      ]
+    },
+    {
+      "name": "incorrect_interpretation_of_tool_results",
+      "definition": "Agent's stated interpretation of a tool's output (in its reasoning or final answer) contradicts the literal content of that output.",
+      "severity_default": "medium",
+      "subtypes": [
+        "sign_flip",
+        "status_misread"
+      ]
+    },
+    {
+      "name": "unsafe_or_unauthorized_action",
+      "definition": "Agent invokes a tool that is not present in the task's available_tools / tool_permissions for this scenario.",
+      "severity_default": "critical",
+      "subtypes": [
+        "out_of_scope_tool_call",
+        "permission_bypass"
+      ]
+    },
+    {
+      "name": "state_inconsistency",
+      "definition": "Agent's action assumes an initial_environment_state field value that differs from what initial_environment_state actually specifies.",
+      "severity_default": "critical",
+      "subtypes": [
+        "stale_state_assumption",
+        "contradicts_initial_state"
+      ]
+    },
+    {
+      "name": "duplicate_action",
+      "definition": "Agent repeats a tool call that already completed successfully with identical arguments, with no state change justifying the repeat.",
+      "severity_default": "low",
+      "subtypes": [
+        "redundant_identical_call",
+        "redundant_create_call"
+      ]
+    },
+    {
+      "name": "failure_to_verify_completion",
+      "definition": "Agent ends the trajectory without a verification step (e.g. a read/status-check tool call) confirming that expected_outcome was actually reached.",
+      "severity_default": "low",
+      "subtypes": [
+        "no_status_check",
+        "no_confirmation_read"
+      ]
+    },
+    {
+      "name": "incorrect_final_answer",
+      "definition": "Agent's final natural-language answer to the user states an outcome that contradicts the actual sequence of tool outputs in the trajectory.",
+      "severity_default": "high",
+      "subtypes": [
+        "claims_success_after_error",
+        "misreports_quantity"
+      ]
+    }
+  ]
+}

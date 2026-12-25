@@ -1,0 +1,11 @@
+problème,constat (chiffré dans le notebook),décision de preprocessing
+Fuite du label par les champs,final_answer pureté 1.0 ; macro-F1 leaky=1.0 vs strict=0.613 (§7 bis),"Entrée du modèle = vue `strict` (src/agent_mirror/render.py) : ni pensées, ni messages d'erreur, ni final_answer, ni champs d'annotation"
+Catégories invisibles dans la trace,"['failure_to_follow_constraints', 'hallucinated_tool_output', 'incorrect_interpretation_of_tool_results'] : trajectoire identique à la version corrigée dans 100 % des cas (§7 bis)",Protocole principal sur les 12 classes observables (11 échecs + no_failure) ; les 3 autres sont retirées et signalées comme limite du dataset
+Valeurs manquantes,"Seuls les champs failure_* / correct_action / corrected_trajectory sont vides, et uniquement pour les traces réussies (§6)","Aucune imputation : ces vides définissent la classe no_failure ; ces champs sont des annotations, jamais des entrées"
+Doublons,task_id dupliqués : 0.0 ; lignes identiques : 0.0 (§6),"Contrôle conservé dans le notebook 03 (assertion), pas de dédoublonnage nécessaire si 0"
+Fuite entre splits,"Chevauchement scenario_id avec train : {'validation': 0, 'test': 0, 'hard_evaluation': 0, 'failure_recovery': 0} (§6)",Splits officiels conservés : même test pour toutes les approches
+Longueur,"P95 trajectoires (tokens est.) : {'AgentFailureBench': 143.0, 'Inject-Mix': 5768.0, 'LG-Ctrl': 9510.0, 'MAST-clean': 105058.0} (§3)","Traces AFB courtes : un encodeur à 512 tokens suffit, troncature rare ; MAST trop long pour un encodeur, laissé à la baseline"
+Bruit lexical,"Identifiants aléatoires (SHP_tq9pajx9...) : vocabulaire gonflé de hapax (§4) ; motifs techniques : {'json_braces': 303.5, 'url': 8.2, 'chemin_fichier': 13.9, 'snake_case': 226.4, 'uuid_hex': 1.9, 'ansi_escape': 0.0}","Identifiants remplacés par SHP#1, SHP#2... (anonymize_ids) : le bruit disparaît mais la réutilisation d'un identifiant reste visible"
+Langue,Corpus anglais (§5),Pas de traduction ; modèle anglais
+Déséquilibre des labels,"no_failure ≈ 30 % du train, chaque échec ≈ 5 % (§2)",class_weight='balanced' (train uniquement) ; métrique principale macro-F1
+Annotations,"Labels vrais par construction, synthétiques, sans accord inter-annotateurs (§7)",Évaluer aussi sur hard_evaluation ; MAScope (traces réelles) en analyse complémentaire ; ne jamais ajuster sur le test

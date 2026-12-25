@@ -1,0 +1,17 @@
+dataset,champ,count,mean,50%,90%,95%,99%,max
+AgentFailureBench,agent_trajectory,12000.0,94.0,105.0,138.0,143.0,165.0,176.0
+AgentFailureBench,correct_action,12000.0,11.0,13.0,17.0,20.0,20.0,25.0
+AgentFailureBench,corrected_trajectory,12000.0,85.0,107.0,138.0,143.0,143.0,143.0
+AgentFailureBench,failure_explanation,12000.0,19.0,23.0,35.0,36.0,36.0,36.0
+AgentFailureBench,final_answer,12000.0,12.0,13.0,16.0,16.0,16.0,16.0
+AgentFailureBench,recovery_steps,12000.0,17.0,20.0,26.0,34.0,34.0,34.0
+AgentFailureBench,task_description,12000.0,23.0,23.0,34.0,34.0,35.0,35.0
+AgentFailureBench,task_objective,12000.0,23.0,23.0,34.0,34.0,35.0,35.0
+Inject-Mix,mast_annotation,961.0,36.0,36.0,36.0,36.0,36.0,36.0
+Inject-Mix,task_description,961.0,68.0,62.0,121.0,146.0,180.0,251.0
+Inject-Mix,trajectory,961.0,2808.0,2880.0,5208.0,5768.0,6621.0,7866.0
+LG-Ctrl,mast_annotation,408.0,36.0,36.0,36.0,36.0,36.0,36.0
+LG-Ctrl,task_description,408.0,64.0,65.0,72.0,73.0,74.0,74.0
+LG-Ctrl,trajectory,408.0,3672.0,2892.0,8589.0,9510.0,11273.0,13113.0
+MAST-clean,task_description,851.0,0.0,0.0,0.0,0.0,0.0,0.0
+MAST-clean,trajectory,851.0,24828.0,4212.0,87302.0,105058.0,149154.0,345821.0

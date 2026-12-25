@@ -1,0 +1,10 @@
+source,sous-ensemble,lignes,colonnes,mémoire_MB
+AgentFailureBench,train,8000,34,25.27
+AgentFailureBench,validation,1000,34,3.16
+AgentFailureBench,test,1000,34,3.16
+AgentFailureBench,hard_evaluation,1000,34,3.31
+AgentFailureBench,failure_recovery,1000,34,3.31
+MAScope,MAST-clean,851,11,474.77
+MAScope,LG-Ctrl,408,17,19.75
+MAScope,Inject-Mix,961,12,32.79
+Agent Trajectories,train (échantillon),200,25,0.31
