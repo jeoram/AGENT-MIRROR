@@ -1,4 +1,4 @@
-,support,F1 baseline,F1 encodeur,rappel encodeur,confondue surtout avec,part de cette confusion
+,support,F1 baseline,F1 encoder,encoder recall,mostly confused with,share of this confusion
 incorrect_final_answer,70,0.73,0.0,0.0,failure_to_verify_completion,0.49
 incorrect_planning,63,0.99,0.0,0.0,state_inconsistency,1.0
 incorrect_tool_selection,66,0.53,0.0,0.0,failure_to_verify_completion,0.33

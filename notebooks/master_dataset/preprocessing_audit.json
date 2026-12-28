@@ -59,7 +59,7 @@
     "secret": 2
   },
   "failure_step_idx_check": {
-    "avec_failure_step_idx_pct": 75.4,
+    "with_failure_step_idx_pct": 75.4,
     "idx_min": 0,
     "idx_max": 4,
     "idx_>=_n_steps_pct": 14.41,
@@ -67,14 +67,14 @@
   },
   "dropped_empty_trajectory": {},
   "invisible_rows": {
-    "par_split": {
+    "per_split": {
       "failure_recovery": 205,
       "hard_evaluation": 230,
       "test": 155,
       "train": 1193,
       "validation": 146
     },
-    "retirees": true
+    "removed": true
   },
   "dropped_duplicates": [
     {
@@ -108,13 +108,13 @@
       "n": 12
     }
   ],
-  "afb_vue_strict_ambigue": {
-    "textes": 65,
-    "lignes": 147
+  "afb_ambiguous_strict_view": {
+    "texts": 65,
+    "rows": 147
   },
   "group_leakage": {
-    "scenario_id_en_commun": 0,
-    "action": "aucune (splits officiels conservés)"
+    "shared_scenario_ids": 0,
+    "action": "none (official splits kept)"
   },
   "cross_source_overlap_hashes": 0,
   "mast_modes_train_positives": {
@@ -134,21 +134,24 @@
     "3.3": 305
   },
   "checks": {
-    "uid_uniques": true,
-    "aucune_trajectoire_vide": true,
-    "aucun_ansi_residuel": true,
-    "aucun_email_residuel_mast_aux": true,
+    "unique_uids": true,
+    "no_empty_trajectory": true,
+    "no_ansi_residue": true,
+    "no_email_residue_mast_aux": true,
     "text_model_<=_MAX_CHARS": true,
-    "splits_valides": true,
-    "aucun_doublon_intra_source": true,
-    "mast_sans_fuite_de_groupe": true,
-    "afb_labels_complets": true,
-    "afb_classes_attendues": true,
-    "afb_no_failure_coherent": true,
-    "afb_vue_strict_sans_indices": true,
-    "afb_ids_anonymises": true,
-    "text_model_identique_a_src": true,
-    "aucune_trace_commune_train_eval": true
+    "valid_splits": true,
+    "no_duplicate_within_source": true,
+    "mast_no_group_leakage": true,
+    "afb_labels_complete": true,
+    "afb_expected_classes": true,
+    "afb_no_failure_consistent": true,
+    "afb_strict_view_without_hints": true,
+    "afb_ids_anonymized": true,
+    "no_trace_shared_train_eval": true
   },
-  "tool_catalog": "indisponible"
+  "tool_catalog": {
+    "catalogue_tools": 316,
+    "afb_train_tools": 40,
+    "afb_coverage_pct": 0.0
+  }
 }

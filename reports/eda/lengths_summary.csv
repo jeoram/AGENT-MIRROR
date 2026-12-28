@@ -1,4 +1,4 @@
-dataset,champ,count,mean,50%,90%,95%,99%,max
+dataset,field,count,mean,50%,90%,95%,99%,max
 AgentFailureBench,agent_trajectory,12000.0,94.0,105.0,138.0,143.0,165.0,176.0
 AgentFailureBench,correct_action,12000.0,11.0,13.0,17.0,20.0,20.0,25.0
 AgentFailureBench,corrected_trajectory,12000.0,85.0,107.0,138.0,143.0,143.0,143.0
