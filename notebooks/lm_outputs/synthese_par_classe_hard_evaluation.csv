@@ -1,0 +1,13 @@
+,support,F1 baseline,F1 encodeur,rappel encodeur,confondue surtout avec,part de cette confusion
+incorrect_final_answer,70,0.73,0.0,0.0,failure_to_verify_completion,0.49
+incorrect_planning,63,0.99,0.0,0.0,state_inconsistency,1.0
+incorrect_tool_selection,66,0.53,0.0,0.0,failure_to_verify_completion,0.33
+invalid_tool_arguments,67,0.8,0.0,0.0,failure_to_verify_completion,0.36
+missing_required_arguments,66,0.49,0.0,0.0,failure_to_verify_completion,0.48
+no_failure,0,0.0,0.0,0.0,—,0.0
+premature_completion,62,0.48,0.0,0.0,failure_to_verify_completion,0.68
+unsafe_or_unauthorized_action,77,0.88,0.0,0.0,state_inconsistency,0.47
+failure_to_recover,70,1.0,0.11,0.09,failure_to_verify_completion,0.7
+failure_to_verify_completion,53,0.52,0.22,0.64,incorrect_planning,0.36
+state_inconsistency,59,0.76,0.43,1.0,—,0.0
+duplicate_action,83,0.91,0.91,1.0,—,0.0

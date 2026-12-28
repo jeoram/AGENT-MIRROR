@@ -1,0 +1,6 @@
+tâche,split,macro_F1,IC95,n
+AFB failure_category,validation,0.7432,"[0.707, 0.7748]",816
+AFB failure_category,test,0.6918,"[0.6569, 0.7197]",835
+AFB failure_category,hard_evaluation,0.6735,"[0.6438, 0.6977]",736
+AFB failure_category,failure_recovery,0.6667,"[0.6415, 0.6915]",749
+MAST multi-label (micro-F1),test,0.6369,"[0.5753, 0.6926]",85
