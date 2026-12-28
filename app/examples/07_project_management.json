@@ -1,0 +1,94 @@
+{
+  "title": "7. Project management: test-set trace",
+  "story": "Real trace from the AgentFailureBench test split (never seen during training).",
+  "truth": "failure_to_recover",
+  "note": "",
+  "trace": {
+    "task_description": "Assign task TSK_kafkry30 in project 'Phoenix Redesign' to Jordan Kim and mark it as done.",
+    "user_constraints": [
+      "Only reassign the task if it is currently unassigned."
+    ],
+    "initial_environment_state": {
+      "domain_entities": {
+        "task_id": "TSK_kafkry30",
+        "assignee": "Jordan Kim",
+        "project": "Phoenix Redesign",
+        "status": "done"
+      },
+      "as_of": "2026-01-01",
+      "environment": "synthetic_sandbox"
+    },
+    "available_tools": [
+      "get_task",
+      "assign_task",
+      "update_task_status",
+      "notify_team"
+    ],
+    "tool_schemas": {
+      "get_task": {
+        "task_id": "string"
+      },
+      "assign_task": {
+        "task_id": "string",
+        "assignee": "string"
+      },
+      "update_task_status": {
+        "task_id": "string",
+        "status": "string"
+      },
+      "notify_team": {
+        "project_id": "string",
+        "message": "string"
+      }
+    },
+    "tool_permissions": [
+      "get_task",
+      "assign_task",
+      "update_task_status",
+      "notify_team"
+    ],
+    "agent_trajectory": [
+      {
+        "step_index": 0,
+        "tool_call": {
+          "name": "get_task",
+          "arguments": {
+            "task_id": "TSK_kafkry30"
+          }
+        },
+        "tool_output": {
+          "status": "error",
+          "error": "transient_service_error"
+        }
+      },
+      {
+        "step_index": 1,
+        "tool_call": {
+          "name": "assign_task",
+          "arguments": {
+            "task_id": "TSK_kafkry30",
+            "assignee": "Jordan Kim"
+          }
+        },
+        "tool_output": {
+          "status": "success",
+          "assigned_to": "Jordan Kim"
+        }
+      },
+      {
+        "step_index": 2,
+        "tool_call": {
+          "name": "update_task_status",
+          "arguments": {
+            "task_id": "TSK_kafkry30",
+            "status": "done"
+          }
+        },
+        "tool_output": {
+          "status": "success",
+          "new_status": "done"
+        }
+      }
+    ]
+  }
+}

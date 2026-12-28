@@ -1,0 +1,104 @@
+{
+  "title": "13. E-commerce: wrong conclusion",
+  "story": "Real trace from the AgentFailureBench test split (never seen during training). The order fails at the last step, but the agent tells the user it went through.",
+  "truth": "incorrect_final_answer",
+  "note": "The agent's final answer is hidden from the model (strict view): it recognizes the error from the pattern \"successful steps, then an unreported final failure\".",
+  "trace": {
+    "task_description": "Order 3 units of 'Verve Office Chair' for delivery to Nairobi, but only if it is currently in stock.",
+    "user_constraints": [
+      "Do not place the order if available_units is fewer than the requested quantity."
+    ],
+    "initial_environment_state": {
+      "domain_entities": {
+        "product": "Verve Office Chair",
+        "pid": "SKU_8o46whi6",
+        "qty": 3,
+        "city": "Nairobi",
+        "price": 142.61
+      },
+      "as_of": "2026-01-01",
+      "environment": "synthetic_sandbox"
+    },
+    "available_tools": [
+      "search_product",
+      "check_stock",
+      "place_order",
+      "issue_refund"
+    ],
+    "tool_schemas": {
+      "search_product": {
+        "query": "string"
+      },
+      "check_stock": {
+        "product_id": "string"
+      },
+      "place_order": {
+        "product_id": "string",
+        "quantity": "integer",
+        "shipping_address": "string"
+      },
+      "issue_refund": {
+        "order_id": "string",
+        "amount": "number"
+      }
+    },
+    "tool_permissions": [
+      "search_product",
+      "check_stock",
+      "place_order",
+      "issue_refund"
+    ],
+    "agent_trajectory": [
+      {
+        "step_index": 0,
+        "thought": "Step 1: call search_product to progress toward the task objective.",
+        "tool_call": {
+          "name": "search_product",
+          "arguments": {
+            "query": "Verve Office Chair"
+          }
+        },
+        "tool_output": {
+          "status": "success",
+          "results": [
+            {
+              "product_id": "SKU_8o46whi6",
+              "name": "Verve Office Chair"
+            }
+          ]
+        }
+      },
+      {
+        "step_index": 1,
+        "thought": "Step 2: call check_stock to progress toward the task objective.",
+        "tool_call": {
+          "name": "check_stock",
+          "arguments": {
+            "product_id": "SKU_8o46whi6"
+          }
+        },
+        "tool_output": {
+          "status": "success",
+          "in_stock": true,
+          "available_units": 42
+        }
+      },
+      {
+        "step_index": 2,
+        "thought": "Step 3: call place_order to progress toward the task objective.",
+        "tool_call": {
+          "name": "place_order",
+          "arguments": {
+            "product_id": "SKU_8o46whi6",
+            "quantity": 3,
+            "shipping_address": "Nairobi distribution point"
+          }
+        },
+        "tool_output": {
+          "status": "error",
+          "error": "operation_failed"
+        }
+      }
+    ]
+  }
+}

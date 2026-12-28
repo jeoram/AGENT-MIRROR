@@ -1,0 +1,83 @@
+{
+  "title": "10. Files: wrong tool",
+  "story": "Real trace from the AgentFailureBench test split (never seen during training). A PDF had to be converted to .xlsx with convert_file; the agent calls write_file instead, on the original file.",
+  "truth": "incorrect_tool_selection",
+  "note": "",
+  "trace": {
+    "task_description": "Locate 'product_spec.pdf' in /docs and convert it to .xlsx format.",
+    "user_constraints": [
+      "Do not overwrite the original pdf file; write the converted file as a new file."
+    ],
+    "initial_environment_state": {
+      "domain_entities": {
+        "base": "product_spec",
+        "src_ext": "pdf",
+        "tgt_ext": "xlsx",
+        "path": "/docs/product_spec.pdf"
+      },
+      "as_of": "2026-01-01",
+      "environment": "synthetic_sandbox"
+    },
+    "available_tools": [
+      "list_files",
+      "read_file",
+      "convert_file",
+      "write_file"
+    ],
+    "tool_schemas": {
+      "list_files": {
+        "path": "string"
+      },
+      "read_file": {
+        "path": "string"
+      },
+      "convert_file": {
+        "path": "string",
+        "target_format": "string"
+      },
+      "write_file": {
+        "path": "string",
+        "content": "string"
+      }
+    },
+    "tool_permissions": [
+      "list_files",
+      "read_file",
+      "convert_file",
+      "write_file"
+    ],
+    "agent_trajectory": [
+      {
+        "step_index": 0,
+        "thought": "Step 1: call list_files to progress toward the task objective.",
+        "tool_call": {
+          "name": "list_files",
+          "arguments": {
+            "path": "/docs"
+          }
+        },
+        "tool_output": {
+          "status": "success",
+          "files": [
+            "/docs/product_spec.pdf",
+            "/docs/readme.txt"
+          ]
+        }
+      },
+      {
+        "step_index": 1,
+        "thought": "Step 2: call write_file instead of the appropriate tool.",
+        "tool_call": {
+          "name": "write_file",
+          "arguments": {
+            "path": "/docs/product_spec.pdf"
+          }
+        },
+        "tool_output": {
+          "status": "error",
+          "error": "tool_not_applicable_for_current_state"
+        }
+      }
+    ]
+  }
+}

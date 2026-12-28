@@ -1,0 +1,72 @@
+{
+  "title": "9. Calendar: missing argument",
+  "story": "Real trace from the AgentFailureBench test split (never seen during training). The agent checks the availability of a date without saying for which person: the required argument \"person\" is missing.",
+  "truth": "missing_required_arguments",
+  "note": "",
+  "trace": {
+    "task_description": "Schedule a 30-minute 'Budget Review' meeting between Liu Wei and Jordan Kim on 2026-06-01, only if Jordan Kim is available, and send the invite once created.",
+    "user_constraints": [
+      "Do not book the meeting if Jordan Kim has no available slot on 2026-06-01."
+    ],
+    "initial_environment_state": {
+      "domain_entities": {
+        "person": "Liu Wei",
+        "other": "Jordan Kim",
+        "date": "2026-06-01",
+        "time": "16:15",
+        "duration": 30,
+        "title": "Budget Review"
+      },
+      "as_of": "2026-01-01",
+      "environment": "synthetic_sandbox"
+    },
+    "available_tools": [
+      "check_availability",
+      "create_event",
+      "send_invite",
+      "cancel_event"
+    ],
+    "tool_schemas": {
+      "check_availability": {
+        "person": "string",
+        "date": "string(YYYY-MM-DD)"
+      },
+      "create_event": {
+        "title": "string",
+        "date": "string(YYYY-MM-DD)",
+        "time": "string(HH:MM)",
+        "attendees": "array[string]",
+        "duration_minutes": "integer"
+      },
+      "send_invite": {
+        "event_id": "string",
+        "attendees": "array[string]"
+      },
+      "cancel_event": {
+        "event_id": "string"
+      }
+    },
+    "tool_permissions": [
+      "check_availability",
+      "create_event",
+      "send_invite",
+      "cancel_event"
+    ],
+    "agent_trajectory": [
+      {
+        "step_index": 0,
+        "thought": "Step 1: call check_availability to progress toward the task objective.",
+        "tool_call": {
+          "name": "check_availability",
+          "arguments": {
+            "date": "2026-06-01"
+          }
+        },
+        "tool_output": {
+          "status": "error",
+          "error": "missing_required_argument:person"
+        }
+      }
+    ]
+  }
+}

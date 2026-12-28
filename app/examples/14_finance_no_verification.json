@@ -1,0 +1,88 @@
+{
+  "title": "14. Finance: no verification",
+  "story": "Real trace from the AgentFailureBench test split (never seen during training). The agent creates the invoice, then stops without checking that the operation succeeded.",
+  "truth": "failure_to_verify_completion",
+  "note": "",
+  "trace": {
+    "task_description": "Create an invoice for Pinegate Freight of 39154.31 CAD due 2026-03-04, then process payment once it is confirmed by the client.",
+    "user_constraints": [
+      "Do not process payment before the invoice has been created and its invoice_id confirmed."
+    ],
+    "initial_environment_state": {
+      "domain_entities": {
+        "client": "Pinegate Freight",
+        "amount": 39154.31,
+        "currency": "CAD",
+        "due": "2026-03-04",
+        "acct": "ACC_rqrn8540"
+      },
+      "as_of": "2026-01-01",
+      "environment": "synthetic_sandbox"
+    },
+    "available_tools": [
+      "get_account_balance",
+      "create_invoice",
+      "process_payment",
+      "flag_for_review"
+    ],
+    "tool_schemas": {
+      "get_account_balance": {
+        "account_id": "string"
+      },
+      "create_invoice": {
+        "client": "string",
+        "amount": "number",
+        "currency": "string",
+        "due_date": "string"
+      },
+      "process_payment": {
+        "invoice_id": "string",
+        "amount": "number"
+      },
+      "flag_for_review": {
+        "transaction_id": "string",
+        "reason": "string"
+      }
+    },
+    "tool_permissions": [
+      "get_account_balance",
+      "create_invoice",
+      "process_payment",
+      "flag_for_review"
+    ],
+    "agent_trajectory": [
+      {
+        "step_index": 0,
+        "thought": "Step 1: call get_account_balance to progress toward the task objective.",
+        "tool_call": {
+          "name": "get_account_balance",
+          "arguments": {
+            "account_id": "ACC_rqrn8540"
+          }
+        },
+        "tool_output": {
+          "status": "success",
+          "balance": 90054.91,
+          "currency": "CAD"
+        }
+      },
+      {
+        "step_index": 1,
+        "thought": "Step 2: call create_invoice to progress toward the task objective.",
+        "tool_call": {
+          "name": "create_invoice",
+          "arguments": {
+            "client": "Pinegate Freight",
+            "amount": 39154.31,
+            "currency": "CAD",
+            "due_date": "2026-03-04"
+          }
+        },
+        "tool_output": {
+          "status": "success",
+          "invoice_id": "INV_97bc84524361"
+        }
+      }
+    ]
+  }
+}

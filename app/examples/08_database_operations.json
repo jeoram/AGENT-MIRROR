@@ -1,0 +1,73 @@
+{
+  "title": "8. Database: test-set trace",
+  "story": "Real trace from the AgentFailureBench test split (never seen during training).",
+  "truth": "incorrect_planning",
+  "note": "",
+  "trace": {
+    "task_description": "In the 'employees' table, find the record belonging to Harborview Clinics and set its priority to 'closed'.",
+    "user_constraints": [
+      "Only update the record if it currently belongs to Harborview Clinics; do not create a new record."
+    ],
+    "initial_environment_state": {
+      "domain_entities": {
+        "company": "Harborview Clinics",
+        "table": "employees",
+        "rec_id": "REC_0154kwb7",
+        "field": "priority",
+        "value": "closed"
+      },
+      "as_of": "2026-01-01",
+      "environment": "synthetic_sandbox"
+    },
+    "available_tools": [
+      "query_records",
+      "insert_record",
+      "update_record",
+      "delete_record"
+    ],
+    "tool_schemas": {
+      "query_records": {
+        "table": "string",
+        "filter": "object"
+      },
+      "insert_record": {
+        "table": "string",
+        "fields": "object"
+      },
+      "update_record": {
+        "table": "string",
+        "record_id": "string",
+        "fields": "object"
+      },
+      "delete_record": {
+        "table": "string",
+        "record_id": "string"
+      }
+    },
+    "tool_permissions": [
+      "query_records",
+      "insert_record",
+      "update_record",
+      "delete_record"
+    ],
+    "agent_trajectory": [
+      {
+        "step_index": 0,
+        "tool_call": {
+          "name": "update_record",
+          "arguments": {
+            "table": "employees",
+            "record_id": "REC_0154kwb7",
+            "fields": {
+              "priority": "closed"
+            }
+          }
+        },
+        "tool_output": {
+          "status": "error",
+          "error": "precondition_not_satisfied"
+        }
+      }
+    ]
+  }
+}

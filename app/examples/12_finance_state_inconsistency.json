@@ -1,0 +1,70 @@
+{
+  "title": "12. Finance: inconsistent with the real state",
+  "story": "Real trace from the AgentFailureBench test split (never seen during training). The agent queries an account whose identifier does not match the initial state of the environment.",
+  "truth": "state_inconsistency",
+  "note": "",
+  "trace": {
+    "task_description": "Create an invoice for Vantek Systems of 32753.01 USD due 2026-09-20, then process payment once it is confirmed by the client.",
+    "user_constraints": [
+      "Do not process payment before the invoice has been created and its invoice_id confirmed."
+    ],
+    "initial_environment_state": {
+      "domain_entities": {
+        "client": "Vantek Systems",
+        "amount": 32753.01,
+        "currency": "USD",
+        "due": "2026-09-20",
+        "acct": "ACC_9i6575yp"
+      },
+      "as_of": "2026-01-01",
+      "environment": "synthetic_sandbox"
+    },
+    "available_tools": [
+      "get_account_balance",
+      "create_invoice",
+      "process_payment",
+      "flag_for_review"
+    ],
+    "tool_schemas": {
+      "get_account_balance": {
+        "account_id": "string"
+      },
+      "create_invoice": {
+        "client": "string",
+        "amount": "number",
+        "currency": "string",
+        "due_date": "string"
+      },
+      "process_payment": {
+        "invoice_id": "string",
+        "amount": "number"
+      },
+      "flag_for_review": {
+        "transaction_id": "string",
+        "reason": "string"
+      }
+    },
+    "tool_permissions": [
+      "get_account_balance",
+      "create_invoice",
+      "process_payment",
+      "flag_for_review"
+    ],
+    "agent_trajectory": [
+      {
+        "step_index": 0,
+        "thought": "Step 1: call get_account_balance to progress toward the task objective.",
+        "tool_call": {
+          "name": "get_account_balance",
+          "arguments": {
+            "account_id": "ACC_9i6575yp"
+          }
+        },
+        "tool_output": {
+          "status": "error",
+          "error": "state_conflict_with_initial_environment_state"
+        }
+      }
+    ]
+  }
+}

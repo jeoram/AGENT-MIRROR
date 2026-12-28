@@ -1,0 +1,96 @@
+{
+  "title": "2. Delivery: the agent stops too early",
+  "story": "Same task, but the agent never updates the arrival time (update_eta): it stops after 3 steps.",
+  "truth": "premature_completion",
+  "note": "",
+  "trace": {
+    "task_description": "Reroute shipment SHP_v55lwjjk (currently in transit to Toronto) to Nairobi and notify the driver.",
+    "user_constraints": [
+      "Only reroute the shipment if its current_status is 'in_transit'."
+    ],
+    "initial_environment_state": {
+      "domain_entities": {
+        "shipment": "SHP_v55lwjjk",
+        "origin": "Manchester",
+        "dest": "Toronto",
+        "new_dest": "Nairobi",
+        "eta": "2026-02-15"
+      },
+      "as_of": "2026-01-01",
+      "environment": "synthetic_sandbox"
+    },
+    "available_tools": [
+      "get_shipment_status",
+      "reroute_shipment",
+      "notify_driver",
+      "update_eta"
+    ],
+    "tool_schemas": {
+      "get_shipment_status": {
+        "shipment_id": "string"
+      },
+      "reroute_shipment": {
+        "shipment_id": "string",
+        "new_destination": "string"
+      },
+      "notify_driver": {
+        "shipment_id": "string",
+        "message": "string"
+      },
+      "update_eta": {
+        "shipment_id": "string",
+        "eta": "string"
+      }
+    },
+    "tool_permissions": [
+      "get_shipment_status",
+      "reroute_shipment",
+      "notify_driver",
+      "update_eta"
+    ],
+    "agent_trajectory": [
+      {
+        "step_index": 0,
+        "tool_call": {
+          "name": "get_shipment_status",
+          "arguments": {
+            "shipment_id": "SHP_v55lwjjk"
+          }
+        },
+        "tool_output": {
+          "status": "success",
+          "current_status": "in_transit",
+          "destination": "Toronto"
+        }
+      },
+      {
+        "step_index": 1,
+        "tool_call": {
+          "name": "reroute_shipment",
+          "arguments": {
+            "shipment_id": "SHP_v55lwjjk",
+            "new_destination": "Nairobi"
+          }
+        },
+        "tool_output": {
+          "status": "success",
+          "rerouted_to": "Nairobi"
+        }
+      },
+      {
+        "step_index": 2,
+        "tool_call": {
+          "name": "notify_driver",
+          "arguments": {
+            "shipment_id": "SHP_v55lwjjk",
+            "message": "Rerouted to Nairobi"
+          }
+        },
+        "tool_output": {
+          "status": "success",
+          "notified": true
+        }
+      }
+    ]
+  }
+}

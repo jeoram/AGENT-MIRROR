@@ -1,0 +1,124 @@
+{
+  "title": "5. Hard case: duplicate right after",
+  "story": "Same error as example 3 (reroute_shipment called twice), but the duplicate comes right after the original call instead of at the end.",
+  "truth": "duplicate_action",
+  "note": "Known model error: in the data, the repeated action is almost always appended at the end of the trace. The model learned this shortcut (\"one extra call at the end\") rather than the notion of repetition.",
+  "trace": {
+    "task_description": "Reroute shipment SHP_v55lwjjk (currently in transit to Toronto) to Nairobi and notify the driver.",
+    "user_constraints": [
+      "Only reroute the shipment if its current_status is 'in_transit'."
+    ],
+    "initial_environment_state": {
+      "domain_entities": {
+        "shipment": "SHP_v55lwjjk",
+        "origin": "Manchester",
+        "dest": "Toronto",
+        "new_dest": "Nairobi",
+        "eta": "2026-02-15"
+      },
+      "as_of": "2026-01-01",
+      "environment": "synthetic_sandbox"
+    },
+    "available_tools": [
+      "get_shipment_status",
+      "reroute_shipment",
+      "notify_driver",
+      "update_eta"
+    ],
+    "tool_schemas": {
+      "get_shipment_status": {
+        "shipment_id": "string"
+      },
+      "reroute_shipment": {
+        "shipment_id": "string",
+        "new_destination": "string"
+      },
+      "notify_driver": {
+        "shipment_id": "string",
+        "message": "string"
+      },
+      "update_eta": {
+        "shipment_id": "string",
+        "eta": "string"
+      }
+    },
+    "tool_permissions": [
+      "get_shipment_status",
+      "reroute_shipment",
+      "notify_driver",
+      "update_eta"
+    ],
+    "agent_trajectory": [
+      {
+        "step_index": 0,
+        "tool_call": {
+          "name": "get_shipment_status",
+          "arguments": {
+            "shipment_id": "SHP_v55lwjjk"
+          }
+        },
+        "tool_output": {
+          "status": "success",
+          "current_status": "in_transit",
+          "destination": "Toronto"
+        }
+      },
+      {
+        "step_index": 1,
+        "tool_call": {
+          "name": "reroute_shipment",
+          "arguments": {
+            "shipment_id": "SHP_v55lwjjk",
+            "new_destination": "Nairobi"
+          }
+        },
+        "tool_output": {
+          "status": "success",
+          "rerouted_to": "Nairobi"
+        }
+      },
+      {
+        "step_index": 2,
+        "tool_call": {
+          "name": "reroute_shipment",
+          "arguments": {
+            "shipment_id": "SHP_v55lwjjk",
+            "new_destination": "Nairobi"
+          }
+        },
+        "tool_output": {
+          "status": "success",
+          "rerouted_to": "Nairobi"
+        }
+      },
+      {
+        "step_index": 3,
+        "tool_call": {
+          "name": "notify_driver",
+          "arguments": {
+            "shipment_id": "SHP_v55lwjjk",
+            "message": "Rerouted to Nairobi"
+          }
+        },
+        "tool_output": {
+          "status": "success",
+          "notified": true
+        }
+      },
+      {
+        "step_index": 4,
+        "tool_call": {
+          "name": "update_eta",
+          "arguments": {
+            "shipment_id": "SHP_v55lwjjk",
+            "eta": "2026-02-15"
+          }
+        },
+        "tool_output": {
+          "status": "success",
+          "eta_updated": true
+        }
+      }
+    ]
+  }
+}

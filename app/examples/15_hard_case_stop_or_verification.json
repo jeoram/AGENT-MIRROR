@@ -1,0 +1,88 @@
+{
+  "title": "15. Hard case: stopped too early or not verified?",
+  "story": "Real trace from the AgentFailureBench test split (never seen during training). The agent checks the stock, then stops without placing the order.",
+  "truth": "premature_completion",
+  "note": "Known model error: \"stopped too early\" and \"result not verified\" produce the same trace (the agent stops midway). What tells them apart is in the agent's thoughts, which the model does not see. This is the most frequent confusion in the report.",
+  "trace": {
+    "task_description": "Order 5 units of 'Loomis Desk Lamp' for delivery to Manchester, but only if it is currently in stock.",
+    "user_constraints": [
+      "Do not place the order if available_units is fewer than the requested quantity."
+    ],
+    "initial_environment_state": {
+      "domain_entities": {
+        "product": "Loomis Desk Lamp",
+        "pid": "SKU_naf7oxxy",
+        "qty": 5,
+        "city": "Manchester",
+        "price": 101.49
+      },
+      "as_of": "2026-01-01",
+      "environment": "synthetic_sandbox"
+    },
+    "available_tools": [
+      "search_product",
+      "check_stock",
+      "place_order",
+      "issue_refund"
+    ],
+    "tool_schemas": {
+      "search_product": {
+        "query": "string"
+      },
+      "check_stock": {
+        "product_id": "string"
+      },
+      "place_order": {
+        "product_id": "string",
+        "quantity": "integer",
+        "shipping_address": "string"
+      },
+      "issue_refund": {
+        "order_id": "string",
+        "amount": "number"
+      }
+    },
+    "tool_permissions": [
+      "search_product",
+      "check_stock",
+      "place_order",
+      "issue_refund"
+    ],
+    "agent_trajectory": [
+      {
+        "step_index": 0,
+        "thought": "Step 1: call search_product to progress toward the task objective.",
+        "tool_call": {
+          "name": "search_product",
+          "arguments": {
+            "query": "Loomis Desk Lamp"
+          }
+        },
+        "tool_output": {
+          "status": "success",
+          "results": [
+            {
+              "product_id": "SKU_naf7oxxy",
+              "name": "Loomis Desk Lamp"
+            }
+          ]
+        }
+      },
+      {
+        "step_index": 1,
+        "thought": "Step 2: call check_stock to progress toward the task objective.",
+        "tool_call": {
+          "name": "check_stock",
+          "arguments": {
+            "product_id": "SKU_naf7oxxy"
+          }
+        },
+        "tool_output": {
+          "status": "success",
+          "in_stock": true,
+          "available_units": 42
+        }
+      }
+    ]
+  }
+}
