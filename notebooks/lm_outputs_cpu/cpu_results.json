@@ -1,0 +1,430 @@
+{
+  "config": {
+    "ENC_NAME": "sentence-transformers/all-MiniLM-L6-v2",
+    "MAX_LEN": 384,
+    "SEED": 42,
+    "N_BOOT": 1000,
+    "C_GRID": [
+      0.3,
+      1,
+      3,
+      10,
+      30,
+      100
+    ],
+    "torch": "2.8.0+cpu",
+    "transformers": "4.57.1",
+    "sklearn": "1.8.0",
+    "python": "3.13.18"
+  },
+  "truncation": [
+    {
+      "split": "failure_recovery",
+      "median": 246.0,
+      "p95": 342.0,
+      "max": 434,
+      "truncated_pct": 0.67
+    },
+    {
+      "split": "hard_evaluation",
+      "median": 243.0,
+      "p95": 341.0,
+      "max": 438,
+      "truncated_pct": 1.22
+    },
+    {
+      "split": "test",
+      "median": 266.0,
+      "p95": 355.0,
+      "max": 448,
+      "truncated_pct": 0.72
+    },
+    {
+      "split": "train",
+      "median": 266.0,
+      "p95": 352.0,
+      "max": 438,
+      "truncated_pct": 0.66
+    },
+    {
+      "split": "validation",
+      "median": 266.0,
+      "p95": 353.25,
+      "max": 426,
+      "truncated_pct": 0.98
+    }
+  ],
+  "minilm_grid": [
+    {
+      "C": 0.3,
+      "macro_F1_validation": 0.262
+    },
+    {
+      "C": 1.0,
+      "macro_F1_validation": 0.3586
+    },
+    {
+      "C": 3.0,
+      "macro_F1_validation": 0.4699
+    },
+    {
+      "C": 10.0,
+      "macro_F1_validation": 0.6058
+    },
+    {
+      "C": 30.0,
+      "macro_F1_validation": 0.6636
+    },
+    {
+      "C": 100.0,
+      "macro_F1_validation": 0.704
+    }
+  ],
+  "minilm_C": 100,
+  "minilm_vs_tfidf": [
+    {
+      "split": "validation",
+      "n": 816,
+      "macro_F1_TFIDF": 0.7432,
+      "macro_F1_MiniLM": 0.704,
+      "Δ": -0.0392,
+      "CI95_Δ": [
+        -0.0751,
+        -0.0008
+      ],
+      "p(MiniLM<=TFIDF)": 0.977,
+      "acc_TFIDF": 0.8125,
+      "acc_MiniLM": 0.8027,
+      "only TF-IDF right": 76,
+      "only MiniLM right": 68,
+      "p McNemar": 0.5598,
+      "verdict": "TF-IDF better"
+    },
+    {
+      "split": "test",
+      "n": 835,
+      "macro_F1_TFIDF": 0.6918,
+      "macro_F1_MiniLM": 0.6886,
+      "Δ": -0.0031,
+      "CI95_Δ": [
+        -0.0393,
+        0.0304
+      ],
+      "p(MiniLM<=TFIDF)": 0.562,
+      "acc_TFIDF": 0.7629,
+      "acc_MiniLM": 0.776,
+      "only TF-IDF right": 61,
+      "only MiniLM right": 72,
+      "p McNemar": 0.386,
+      "verdict": "not significant"
+    },
+    {
+      "split": "hard_evaluation",
+      "n": 736,
+      "macro_F1_TFIDF": 0.6735,
+      "macro_F1_MiniLM": 0.6407,
+      "Δ": -0.0328,
+      "CI95_Δ": [
+        -0.0604,
+        -0.0
+      ],
+      "p(MiniLM<=TFIDF)": 0.975,
+      "acc_TFIDF": 0.7378,
+      "acc_MiniLM": 0.7174,
+      "only TF-IDF right": 77,
+      "only MiniLM right": 62,
+      "p McNemar": 0.2349,
+      "verdict": "not significant"
+    },
+    {
+      "split": "failure_recovery",
+      "n": 749,
+      "macro_F1_TFIDF": 0.6667,
+      "macro_F1_MiniLM": 0.6362,
+      "Δ": -0.0306,
+      "CI95_Δ": [
+        -0.0597,
+        0.0003
+      ],
+      "p(MiniLM<=TFIDF)": 0.973,
+      "acc_TFIDF": 0.7196,
+      "acc_MiniLM": 0.6969,
+      "only TF-IDF right": 91,
+      "only MiniLM right": 74,
+      "p McNemar": 0.2128,
+      "verdict": "not significant"
+    },
+    {
+      "split": "eval. combined (test+hard+recovery)",
+      "n": 2320,
+      "macro_F1_TFIDF": 0.7299,
+      "macro_F1_MiniLM": 0.7112,
+      "Δ": -0.0187,
+      "CI95_Δ": [
+        -0.0378,
+        -0.0003
+      ],
+      "p(MiniLM<=TFIDF)": 0.975,
+      "acc_TFIDF": 0.7409,
+      "acc_MiniLM": 0.7319,
+      "only TF-IDF right": 229,
+      "only MiniLM right": 208,
+      "p McNemar": 0.3387,
+      "verdict": "TF-IDF better"
+    }
+  ],
+  "per_class_f1": [
+    {
+      "class": "duplicate_action",
+      "TF-IDF": 0.855,
+      "MiniLM": 0.993,
+      "Δ": 0.138
+    },
+    {
+      "class": "failure_to_recover",
+      "TF-IDF": 1.0,
+      "MiniLM": 0.879,
+      "Δ": -0.121
+    },
+    {
+      "class": "failure_to_verify_completion",
+      "TF-IDF": 0.518,
+      "MiniLM": 0.564,
+      "Δ": 0.046
+    },
+    {
+      "class": "incorrect_final_answer",
+      "TF-IDF": 0.715,
+      "MiniLM": 0.667,
+      "Δ": -0.048
+    },
+    {
+      "class": "incorrect_planning",
+      "TF-IDF": 0.962,
+      "MiniLM": 0.908,
+      "Δ": -0.054
+    },
+    {
+      "class": "incorrect_tool_selection",
+      "TF-IDF": 0.502,
+      "MiniLM": 0.439,
+      "Δ": -0.063
+    },
+    {
+      "class": "invalid_tool_arguments",
+      "TF-IDF": 0.756,
+      "MiniLM": 0.743,
+      "Δ": -0.013
+    },
+    {
+      "class": "missing_required_arguments",
+      "TF-IDF": 0.475,
+      "MiniLM": 0.379,
+      "Δ": -0.096
+    },
+    {
+      "class": "no_failure",
+      "TF-IDF": 0.923,
+      "MiniLM": 0.974,
+      "Δ": 0.051
+    },
+    {
+      "class": "premature_completion",
+      "TF-IDF": 0.424,
+      "MiniLM": 0.424,
+      "Δ": 0.0
+    },
+    {
+      "class": "state_inconsistency",
+      "TF-IDF": 0.705,
+      "MiniLM": 0.7,
+      "Δ": -0.005
+    },
+    {
+      "class": "unsafe_or_unauthorized_action",
+      "TF-IDF": 0.857,
+      "MiniLM": 0.821,
+      "Δ": -0.036
+    }
+  ],
+  "ensemble_weight_tfidf": 0.8,
+  "calibration": [
+    {
+      "model": "TF-IDF",
+      "accuracy": 0.7409,
+      "ECE": 0.1618,
+      "log-loss": 0.8815,
+      "Brier": 0.4
+    },
+    {
+      "model": "MiniLM",
+      "accuracy": 0.7319,
+      "ECE": 0.0829,
+      "log-loss": 0.8698,
+      "Brier": 0.3838
+    },
+    {
+      "model": "Ensemble",
+      "accuracy": 0.7668,
+      "ECE": 0.1863,
+      "log-loss": 0.831,
+      "Brier": 0.3771
+    }
+  ],
+  "ensemble_vs_tfidf": [
+    {
+      "split": "validation",
+      "n": 816,
+      "macro_F1_TFIDF": 0.7432,
+      "macro_F1_Ensemble": 0.785,
+      "Δ": 0.0418,
+      "CI95_Δ": [
+        0.0269,
+        0.0587
+      ],
+      "p(Ensemble<=TFIDF)": 0.0,
+      "acc_TFIDF": 0.8125,
+      "acc_Ensemble": 0.8529,
+      "only TF-IDF right": 3,
+      "only Ensemble right": 36,
+      "p McNemar": 0.0,
+      "verdict": "Ensemble better"
+    },
+    {
+      "split": "test",
+      "n": 835,
+      "macro_F1_TFIDF": 0.6918,
+      "macro_F1_Ensemble": 0.7118,
+      "Δ": 0.02,
+      "CI95_Δ": [
+        0.0046,
+        0.0383
+      ],
+      "p(Ensemble<=TFIDF)": 0.007,
+      "acc_TFIDF": 0.7629,
+      "acc_Ensemble": 0.7868,
+      "only TF-IDF right": 8,
+      "only Ensemble right": 28,
+      "p McNemar": 0.0012,
+      "verdict": "Ensemble better"
+    },
+    {
+      "split": "hard_evaluation",
+      "n": 736,
+      "macro_F1_TFIDF": 0.6735,
+      "macro_F1_Ensemble": 0.6858,
+      "Δ": 0.0123,
+      "CI95_Δ": [
+        -0.0006,
+        0.0245
+      ],
+      "p(Ensemble<=TFIDF)": 0.03,
+      "acc_TFIDF": 0.7378,
+      "acc_Ensemble": 0.7582,
+      "only TF-IDF right": 8,
+      "only Ensemble right": 23,
+      "p McNemar": 0.0107,
+      "verdict": "not significant"
+    },
+    {
+      "split": "failure_recovery",
+      "n": 749,
+      "macro_F1_TFIDF": 0.6667,
+      "macro_F1_Ensemble": 0.6931,
+      "Δ": 0.0264,
+      "CI95_Δ": [
+        0.0145,
+        0.0408
+      ],
+      "p(Ensemble<=TFIDF)": 0.0,
+      "acc_TFIDF": 0.7196,
+      "acc_Ensemble": 0.753,
+      "only TF-IDF right": 5,
+      "only Ensemble right": 30,
+      "p McNemar": 0.0,
+      "verdict": "Ensemble better"
+    },
+    {
+      "split": "eval. combined (test+hard+recovery)",
+      "n": 2320,
+      "macro_F1_TFIDF": 0.7299,
+      "macro_F1_Ensemble": 0.7528,
+      "Δ": 0.0229,
+      "CI95_Δ": [
+        0.0148,
+        0.031
+      ],
+      "p(Ensemble<=TFIDF)": 0.0,
+      "acc_TFIDF": 0.7409,
+      "acc_Ensemble": 0.7668,
+      "only TF-IDF right": 21,
+      "only Ensemble right": 81,
+      "p McNemar": 0.0,
+      "verdict": "Ensemble better"
+    }
+  ],
+  "disagreement": {
+    "tfidf=False|minilm=False": 393,
+    "tfidf=False|minilm=True": 208,
+    "tfidf=True|minilm=False": 229,
+    "tfidf=True|minilm=True": 1490
+  },
+  "oracle_accuracy": 0.8306,
+  "efficiency": [
+    {
+      "model": "TF-IDF + logistic regression",
+      "params_M": 0.051,
+      "size_MB": 0.6,
+      "latency_ms_per_trace": 0.7,
+      "training_min": 0.11,
+      "hardware": "CPU",
+      "interpretability": "high: one weight per n-gram (shown in the demo)"
+    },
+    {
+      "model": "Frozen MiniLM + logistic regression",
+      "params_M": 22.7,
+      "size_MB": 90.9,
+      "latency_ms_per_trace": 59.5,
+      "training_min": 11.75,
+      "hardware": "CPU",
+      "interpretability": "low: vector dimensions have no readable meaning"
+    }
+  ],
+  "llm_vs_others": "not run",
+  "final_table": [
+    {
+      "model": "TF-IDF + logistic regression",
+      "macro_F1_validation": 0.7432,
+      "macro_F1_test": 0.6918,
+      "macro_F1_hard_evaluation": 0.6735,
+      "macro_F1_failure_recovery": 0.6667,
+      "latency_ms_per_trace": 0.7,
+      "size_MB": 0.6,
+      "training_min": 0.11,
+      "interpretability": "high: one weight per n-gram (shown in the demo)"
+    },
+    {
+      "model": "Frozen MiniLM + logistic regression",
+      "macro_F1_validation": 0.704,
+      "macro_F1_test": 0.6886,
+      "macro_F1_hard_evaluation": 0.6407,
+      "macro_F1_failure_recovery": 0.6362,
+      "latency_ms_per_trace": 59.5,
+      "size_MB": 90.9,
+      "training_min": 11.75,
+      "interpretability": "low: vector dimensions have no readable meaning"
+    },
+    {
+      "model": "Ensemble (TF-IDF weight 0.8)",
+      "macro_F1_validation": 0.785,
+      "macro_F1_test": 0.7118,
+      "macro_F1_hard_evaluation": 0.6858,
+      "macro_F1_failure_recovery": 0.6931,
+      "latency_ms_per_trace": NaN,
+      "size_MB": NaN,
+      "training_min": NaN,
+      "interpretability": NaN
+    }
+  ],
+  "final_model": "TF-IDF + logistic regression"
+}

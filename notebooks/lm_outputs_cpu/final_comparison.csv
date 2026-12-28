@@ -1,0 +1,4 @@
+model,macro_F1_validation,macro_F1_test,macro_F1_hard_evaluation,macro_F1_failure_recovery,latency_ms_per_trace,size_MB,training_min,interpretability
+TF-IDF + logistic regression,0.7432,0.6918,0.6735,0.6667,0.7,0.6,0.11,high: one weight per n-gram (shown in the demo)
+Frozen MiniLM + logistic regression,0.704,0.6886,0.6407,0.6362,59.5,90.9,11.75,low: vector dimensions have no readable meaning
+Ensemble (TF-IDF weight 0.8),0.785,0.7118,0.6858,0.6931,,,,
