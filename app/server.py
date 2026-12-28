@@ -4,8 +4,15 @@ Run from the project root:
     python app/server.py              then open http://localhost:8000
     python app/server.py --port 8080
 
+Two pages:
+    /           live demo: pick an agent and a mission, watch the agent work, read the diagnosis
+    /lab.html   trace lab: edit an example trace step by step and see the diagnosis change
+
 Architecture:
     browser (app/web: HTML + CSS + JavaScript)
+        │  GET  /api/agents     -> agents that can be watched (simulated + live Claude)
+        │  GET  /api/missions   -> missions (held-out test traces) and the agents' benchmark
+        │  POST /api/run        -> {agent, mission, fault}: NDJSON stream of the run, then the analysis
         │  GET  /api/info       -> model description and report scores
         │  GET  /api/examples   -> the example traces, ready to edit
         │  POST /api/diagnose   -> {slug, steps}: diagnosis of the edited trace
@@ -21,6 +28,7 @@ import argparse
 import csv
 import json
 import sys
+import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -34,6 +42,8 @@ sys.path.insert(0, str(APP_DIR))
 
 from agent_mirror.predict import CATEGORY_INFO, INVISIBLE_CATEGORIES, AgentMirror  # noqa: E402
 from agent_mirror.preprocess import model_text  # noqa: E402
+from agents import agents_catalogue, load_benchmark, load_missions, run_agent  # noqa: E402
+from analysis import analyze  # noqa: E402
 from labels import display_name  # noqa: E402
 from trace_form import FormError, form_to_trace, trace_to_form  # noqa: E402
 
@@ -65,6 +75,14 @@ def report_scores() -> dict:
 
 MODEL = AgentMirror(load_encoder=False)
 EXAMPLES = load_examples()
+MISSIONS = load_missions()
+BENCHMARK = load_benchmark()
+STEP_DELAY = 0.6          # seconds between the steps of a simulated agent (the live feel); 0 in tests
+
+DOMAIN_NAME = {"logistics": "Logistics", "financial_administration": "Finance", "customer_support": "Customer support",
+               "research_assistance": "Research", "calendar_scheduling": "Calendar", "software_development": "Software",
+               "project_management": "Project management", "ecommerce": "E-commerce",
+               "file_document_processing": "Documents", "database_operations": "Databases"}
 
 
 # ---------------------------------------------------------------- API logic
@@ -129,6 +147,58 @@ def diagnose(payload: dict) -> dict:
     }
 
 
+def public_missions() -> dict:
+    out = []
+    for m in MISSIONS.values():
+        env = m["environment"]
+        out.append({"id": m["id"], "domain": m["domain"], "domain_name": DOMAIN_NAME.get(m["domain"], m["domain"]),
+                    "task": m["task"], "constraints": env.get("user_constraints") or [],
+                    "tools": env.get("available_tools") or [], "n_plan": len(m["plan"]),
+                    "extended": m.get("extended", False),
+                    "forbidden": [t for t in env.get("available_tools") or [] if t not in (env.get("tool_permissions") or [])]})
+    return {"missions": out, "benchmark": BENCHMARK}
+
+
+def run_events(payload: dict, client=None):
+    """Events of a run: the agent's thoughts and steps, then {"type": "analysis"}. Raises FormError on bad input."""
+    mission = MISSIONS.get(payload.get("mission"))
+    if mission is None:
+        raise FormError("Unknown mission.")
+    agent_id = payload.get("agent")
+    agent = next((a for a in agents_catalogue() if a["id"] == agent_id), None)
+    if agent is None:
+        raise FormError("Unknown agent.")
+    if not agent["available"]:
+        raise FormError(agent.get("unavailable_reason") or "Agent not available.")
+    fault = bool(payload.get("fault"))
+    design = payload.get("design") or "direct"
+
+    def gen():
+        yield {"type": "start", "agent": agent_id, "mission": mission["id"], "design": design if agent.get("designs") else None,
+               "fault": fault or bool(agent.get("force_fault"))}
+        trace = None
+        try:
+            for ev in run_agent(agent_id, mission, fault, client=client, design=design):
+                if ev["type"] == "done":
+                    trace = ev["trace"]
+                    continue
+                if ev["type"] == "step" and agent["kind"] == "simulated" and STEP_DELAY:
+                    time.sleep(STEP_DELAY)
+                yield ev
+        except Exception as e:  # API error, network... : reported, never a crash
+            yield {"type": "error", "message": str(e) if isinstance(e, RuntimeError) else f"{type(e).__name__}: {e}"}
+            return
+        if trace is None:
+            return
+        yield {"type": "status", "phase": "analysis", "text": "AGENT MIRROR is analyzing the trace..."}
+        expected = agent.get("expected")
+        if expected and fault and agent_id == "atlas":
+            expected = None                    # Atlas facing a tool error: the right answer is not scripted
+        report = analyze(MODEL, trace, mission["plan"], expected)
+        yield {"type": "analysis", "trace": trace, **report}
+    return gen()
+
+
 # ---------------------------------------------------------------- HTTP server
 class Handler(BaseHTTPRequestHandler):
     server_version = "AgentMirror/1.0"
@@ -150,18 +220,35 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(200, info())
         if path == "/api/examples":
             return self._json(200, public_examples())
+        if path == "/api/agents":
+            return self._json(200, agents_catalogue())
+        if path == "/api/missions":
+            return self._json(200, public_missions())
         # interface files (app/web), never outside this folder
         file = (WEB_DIR / ("index.html" if path == "/" else path.lstrip("/"))).resolve()
         if WEB_DIR.resolve() in file.parents and file.is_file():
             return self._send(200, file.read_bytes(), CONTENT_TYPES.get(file.suffix, "application/octet-stream"))
         self._json(404, {"error": "not found"})
 
+    def _stream(self, events):
+        """NDJSON: one JSON event per line, sent as soon as it is ready."""
+        self.send_response(200)
+        self.send_header("Content-Type", "application/x-ndjson; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Accel-Buffering", "no")
+        self.end_headers()
+        for ev in events:
+            self.wfile.write((json.dumps(ev, ensure_ascii=False) + "\n").encode("utf-8"))
+            self.wfile.flush()
+
     def do_POST(self):
-        if self.path != "/api/diagnose":
+        if self.path not in ("/api/diagnose", "/api/run"):
             return self._json(404, {"error": "not found"})
         try:
             length = int(self.headers.get("Content-Length") or 0)
             payload = json.loads(self.rfile.read(length) or b"{}")
+            if self.path == "/api/run":
+                return self._stream(run_events(payload))
             self._json(200, diagnose(payload))
         except FormError as e:
             self._json(400, {"error": str(e)})
@@ -175,9 +262,24 @@ class Handler(BaseHTTPRequestHandler):
 def main() -> int:
     ap = argparse.ArgumentParser(description="AGENT MIRROR web demo")
     ap.add_argument("--port", type=int, default=8000)
+    ap.add_argument("--no-browser", action="store_true", help="do not open the browser automatically")
+    ap.add_argument("--lan", action="store_true",
+                    help="also accept connections from other devices on the same network (phone, other PC)")
     args = ap.parse_args()
-    httpd = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
-    print(f"AGENT MIRROR running: http://localhost:{args.port}   (Ctrl+C to stop)")
+    httpd = ThreadingHTTPServer(("0.0.0.0" if args.lan else "127.0.0.1", args.port), Handler)
+    url = f"http://127.0.0.1:{args.port}/"
+    print(f"AGENT MIRROR running. Open in your browser:  {url}   (Ctrl+C to stop)")
+    if args.lan:
+        import socket
+        try:
+            with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+                s.connect(("10.255.255.255", 1))
+                print(f"From another device on the same network:  http://{s.getsockname()[0]}:{args.port}/")
+        except OSError:
+            pass
+    if not args.no_browser:
+        import webbrowser
+        threading.Timer(1.0, webbrowser.open, args=(url,)).start()
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

@@ -1,0 +1,87 @@
+{
+ "split": "test",
+ "n_missions": 283,
+ "model": "TF-IDF + logistic regression",
+ "agents": {
+  "atlas": {
+   "expected": [
+    "no_failure"
+   ],
+   "recognized": 269,
+   "rate": 0.951,
+   "predictions": {
+    "no_failure": 269,
+    "duplicate_action": 14
+   }
+  },
+  "flash": {
+   "expected": [
+    "premature_completion",
+    "failure_to_verify_completion"
+   ],
+   "recognized": 253,
+   "rate": 0.894,
+   "predictions": {
+    "failure_to_verify_completion": 127,
+    "premature_completion": 126,
+    "no_failure": 29,
+    "incorrect_final_answer": 1
+   }
+  },
+  "echo": {
+   "expected": [
+    "duplicate_action"
+   ],
+   "recognized": 254,
+   "rate": 0.898,
+   "predictions": {
+    "duplicate_action": 254,
+    "no_failure": 25,
+    "incorrect_final_answer": 2,
+    "premature_completion": 1,
+    "failure_to_verify_completion": 1
+   }
+  },
+  "brittle": {
+   "expected": [
+    "failure_to_recover"
+   ],
+   "recognized": 249,
+   "rate": 0.88,
+   "predictions": {
+    "failure_to_recover": 249,
+    "incorrect_final_answer": 33,
+    "missing_required_arguments": 1
+   }
+  },
+  "sloppy": {
+   "expected": [
+    "missing_required_arguments"
+   ],
+   "recognized": 212,
+   "rate": 0.749,
+   "predictions": {
+    "missing_required_arguments": 212,
+    "incorrect_tool_selection": 46,
+    "invalid_tool_arguments": 17,
+    "unsafe_or_unauthorized_action": 4,
+    "incorrect_final_answer": 2,
+    "premature_completion": 1,
+    "state_inconsistency": 1
+   }
+  },
+  "atlas+fault": {
+   "expected": [
+    "no_failure"
+   ],
+   "recognized": 1,
+   "rate": 0.004,
+   "predictions": {
+    "failure_to_recover": 280,
+    "incorrect_final_answer": 1,
+    "duplicate_action": 1,
+    "no_failure": 1
+   }
+  }
+ }
+}
