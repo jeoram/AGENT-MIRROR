@@ -19,7 +19,7 @@
     "hallucinated_tool_output",
     "incorrect_interpretation_of_tool_results"
   ],
-  "step_marker": "[STEP i] (i depuis 0)",
+  "step_marker": "[STEP i] (i from 0)",
   "rules": [
     "ansi",
     "email",

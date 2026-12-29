@@ -274,7 +274,7 @@
   },
   "secondary_targets": [
     {
-      "cible": "failure_severity",
+      "target": "failure_severity",
       "classes": 4,
       "split": "validation",
       "macro_f1_LR": 0.7397,
@@ -282,7 +282,7 @@
       "accuracy_LR": 0.7539
     },
     {
-      "cible": "failure_severity",
+      "target": "failure_severity",
       "classes": 4,
       "split": "test",
       "macro_f1_LR": 0.7423,
@@ -290,7 +290,7 @@
       "accuracy_LR": 0.7536
     },
     {
-      "cible": "failure_severity",
+      "target": "failure_severity",
       "classes": 4,
       "split": "hard_evaluation",
       "macro_f1_LR": 0.7769,
@@ -298,7 +298,7 @@
       "accuracy_LR": 0.7826
     },
     {
-      "cible": "failure_severity",
+      "target": "failure_severity",
       "classes": 4,
       "split": "failure_recovery",
       "macro_f1_LR": 0.769,
@@ -306,7 +306,7 @@
       "accuracy_LR": 0.7757
     },
     {
-      "cible": "failure_subtype",
+      "target": "failure_subtype",
       "classes": 24,
       "split": "validation",
       "macro_f1_LR": 0.2915,
@@ -314,7 +314,7 @@
       "accuracy_LR": 0.3105
     },
     {
-      "cible": "failure_subtype",
+      "target": "failure_subtype",
       "classes": 24,
       "split": "test",
       "macro_f1_LR": 0.2346,
@@ -322,7 +322,7 @@
       "accuracy_LR": 0.2446
     },
     {
-      "cible": "failure_subtype",
+      "target": "failure_subtype",
       "classes": 24,
       "split": "hard_evaluation",
       "macro_f1_LR": 0.2671,
@@ -330,7 +330,7 @@
       "accuracy_LR": 0.288
     },
     {
-      "cible": "failure_subtype",
+      "target": "failure_subtype",
       "classes": 24,
       "split": "failure_recovery",
       "macro_f1_LR": 0.2912,
@@ -341,65 +341,65 @@
   "mast_multilabel": [
     {
       "split": "validation",
-      "modèle": "TF-IDF+LR (seuils val)",
+      "model": "TF-IDF+LR (val thresholds)",
       "micro_f1": 0.6947,
-      "macro_f1_modes_présents": 0.6257,
+      "macro_f1_present_modes": 0.6257,
       "hamming_loss": 0.2134,
       "exact_match": 0.0706
     },
     {
       "split": "validation",
-      "modèle": "TF-IDF+LR (seuil 0.5)",
+      "model": "TF-IDF+LR (threshold 0.5)",
       "micro_f1": 0.6324,
-      "macro_f1_modes_présents": 0.563,
+      "macro_f1_present_modes": 0.563,
       "hamming_loss": 0.1983,
       "exact_match": 0.1176
     },
     {
       "split": "validation",
-      "modèle": "tout positif",
+      "model": "all positive",
       "micro_f1": 0.4455,
-      "macro_f1_modes_présents": 0.4127,
+      "macro_f1_present_modes": 0.4127,
       "hamming_loss": 0.7134,
       "exact_match": 0.0
     },
     {
       "split": "validation",
-      "modèle": "aucun positif",
+      "model": "no positive",
       "micro_f1": 0.0,
-      "macro_f1_modes_présents": 0.0,
+      "macro_f1_present_modes": 0.0,
       "hamming_loss": 0.2866,
       "exact_match": 0.0588
     },
     {
       "split": "test",
-      "modèle": "TF-IDF+LR (seuils val)",
+      "model": "TF-IDF+LR (val thresholds)",
       "micro_f1": 0.6369,
-      "macro_f1_modes_présents": 0.5185,
+      "macro_f1_present_modes": 0.5185,
       "hamming_loss": 0.2597,
       "exact_match": 0.0118
     },
     {
       "split": "test",
-      "modèle": "TF-IDF+LR (seuil 0.5)",
+      "model": "TF-IDF+LR (threshold 0.5)",
       "micro_f1": 0.6468,
-      "macro_f1_modes_présents": 0.5119,
+      "macro_f1_present_modes": 0.5119,
       "hamming_loss": 0.1992,
       "exact_match": 0.1059
     },
     {
       "split": "test",
-      "modèle": "tout positif",
+      "model": "all positive",
       "micro_f1": 0.4342,
-      "macro_f1_modes_présents": 0.4057,
+      "macro_f1_present_modes": 0.4057,
       "hamming_loss": 0.7227,
       "exact_match": 0.0
     },
     {
       "split": "test",
-      "modèle": "aucun positif",
+      "model": "no positive",
       "micro_f1": 0.0,
-      "macro_f1_modes_présents": 0.0,
+      "macro_f1_present_modes": 0.0,
       "hamming_loss": 0.2773,
       "exact_match": 0.1176
     }
@@ -412,148 +412,148 @@
     {
       "mode": "1.3",
       "support_test": 48,
-      "positifs_train": 354,
-      "seuil": 0.35,
+      "train_positives": 354,
+      "threshold": 0.35,
       "F1_test": 0.812
     },
     {
       "mode": "3.2",
       "support_test": 40,
-      "positifs_train": 318,
-      "seuil": 0.1,
+      "train_positives": 318,
+      "threshold": 0.1,
       "F1_test": 0.639
     },
     {
       "mode": "3.3",
       "support_test": 40,
-      "positifs_train": 305,
-      "seuil": 0.35,
+      "train_positives": 305,
+      "threshold": 0.35,
       "F1_test": 0.722
     },
     {
       "mode": "1.1",
       "support_test": 34,
-      "positifs_train": 294,
-      "seuil": 0.2,
+      "train_positives": 294,
+      "threshold": 0.2,
       "F1_test": 0.653
     },
     {
       "mode": "2.6",
       "support_test": 33,
-      "positifs_train": 215,
-      "seuil": 0.3,
+      "train_positives": 215,
+      "threshold": 0.3,
       "F1_test": 0.629
     },
     {
       "mode": "1.5",
       "support_test": 27,
-      "positifs_train": 214,
-      "seuil": 0.3,
+      "train_positives": 214,
+      "threshold": 0.3,
       "F1_test": 0.704
     },
     {
       "mode": "2.5",
       "support_test": 27,
-      "positifs_train": 208,
-      "seuil": 0.3,
+      "train_positives": 208,
+      "threshold": 0.3,
       "F1_test": 0.537
     },
     {
       "mode": "2.3",
       "support_test": 27,
-      "positifs_train": 170,
-      "seuil": 0.15,
+      "train_positives": 170,
+      "threshold": 0.15,
       "F1_test": 0.632
     },
     {
       "mode": "3.1",
       "support_test": 21,
-      "positifs_train": 131,
-      "seuil": 0.3,
+      "train_positives": 131,
+      "threshold": 0.3,
       "F1_test": 0.536
     },
     {
       "mode": "2.2",
       "support_test": 14,
-      "positifs_train": 124,
-      "seuil": 0.35,
+      "train_positives": 124,
+      "threshold": 0.35,
       "F1_test": 0.524
     },
     {
       "mode": "1.4",
       "support_test": 6,
-      "positifs_train": 47,
-      "seuil": 0.45,
+      "train_positives": 47,
+      "threshold": 0.45,
       "F1_test": 0.364
     },
     {
       "mode": "1.2",
       "support_test": 3,
-      "positifs_train": 28,
-      "seuil": 0.4,
+      "train_positives": 28,
+      "threshold": 0.4,
       "F1_test": 0.286
     },
     {
       "mode": "2.1",
       "support_test": 6,
-      "positifs_train": 25,
-      "seuil": 0.5,
+      "train_positives": 25,
+      "threshold": 0.5,
       "F1_test": 0.222
     },
     {
       "mode": "2.4",
       "support_test": 4,
-      "positifs_train": 8,
-      "seuil": 0.5,
+      "train_positives": 8,
+      "threshold": 0.5,
       "F1_test": 0.0
     }
   ],
   "summary": [
     {
-      "tâche": "AFB failure_category",
+      "task": "AFB failure_category",
       "split": "validation",
       "macro_F1": 0.7432,
-      "IC95": [
+      "CI95": [
         0.707,
         0.7748
       ],
       "n": 816
     },
     {
-      "tâche": "AFB failure_category",
+      "task": "AFB failure_category",
       "split": "test",
       "macro_F1": 0.6918,
-      "IC95": [
+      "CI95": [
         0.6569,
         0.7197
       ],
       "n": 835
     },
     {
-      "tâche": "AFB failure_category",
+      "task": "AFB failure_category",
       "split": "hard_evaluation",
       "macro_F1": 0.6735,
-      "IC95": [
+      "CI95": [
         0.6438,
         0.6977
       ],
       "n": 736
     },
     {
-      "tâche": "AFB failure_category",
+      "task": "AFB failure_category",
       "split": "failure_recovery",
       "macro_F1": 0.6667,
-      "IC95": [
+      "CI95": [
         0.6415,
         0.6915
       ],
       "n": 749
     },
     {
-      "tâche": "MAST multi-label (micro-F1)",
+      "task": "MAST multi-label (micro-F1)",
       "split": "test",
       "macro_F1": 0.6369,
-      "IC95": [
+      "CI95": [
         0.5753,
         0.6926
       ],

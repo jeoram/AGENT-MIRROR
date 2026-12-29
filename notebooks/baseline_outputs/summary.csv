@@ -1,4 +1,4 @@
-tâche,split,macro_F1,IC95,n
+task,split,macro_F1,CI95,n
 AFB failure_category,validation,0.7432,"[0.707, 0.7748]",816
 AFB failure_category,test,0.6918,"[0.6569, 0.7197]",835
 AFB failure_category,hard_evaluation,0.6735,"[0.6438, 0.6977]",736
