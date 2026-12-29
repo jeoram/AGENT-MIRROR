@@ -1,0 +1,885 @@
+[
+ {
+  "id": "TASK_aee4a58e6919",
+  "domain": "logistics",
+  "task": "Reroute shipment SHP_ac5o8br9 (currently in transit to Toronto) to Lyon and notify the driver.",
+  "environment": {
+   "task_description": "Reroute shipment SHP_ac5o8br9 (currently in transit to Toronto) to Lyon and notify the driver.",
+   "user_constraints": [
+    "Only reroute the shipment if its current_status is 'in_transit'."
+   ],
+   "initial_environment_state": {
+    "domain_entities": {
+     "shipment": "SHP_ac5o8br9",
+     "origin": "Osaka",
+     "dest": "Toronto",
+     "new_dest": "Lyon",
+     "eta": "2026-06-16"
+    },
+    "as_of": "2026-01-01",
+    "environment": "synthetic_sandbox"
+   },
+   "available_tools": [
+    "get_shipment_status",
+    "reroute_shipment",
+    "notify_driver",
+    "update_eta"
+   ],
+   "tool_schemas": {
+    "get_shipment_status": {
+     "shipment_id": "string"
+    },
+    "reroute_shipment": {
+     "shipment_id": "string",
+     "new_destination": "string"
+    },
+    "notify_driver": {
+     "shipment_id": "string",
+     "message": "string"
+    },
+    "update_eta": {
+     "shipment_id": "string",
+     "eta": "string"
+    }
+   },
+   "tool_permissions": [
+    "get_shipment_status",
+    "reroute_shipment",
+    "notify_driver",
+    "update_eta"
+   ]
+  },
+  "plan": [
+   {
+    "tool_call": {
+     "name": "get_shipment_status",
+     "arguments": {
+      "shipment_id": "SHP_ac5o8br9"
+     }
+    },
+    "tool_output": {
+     "status": "success",
+     "current_status": "in_transit",
+     "destination": "Toronto"
+    }
+   },
+   {
+    "tool_call": {
+     "name": "reroute_shipment",
+     "arguments": {
+      "shipment_id": "SHP_ac5o8br9",
+      "new_destination": "Lyon"
+     }
+    },
+    "tool_output": {
+     "status": "success",
+     "rerouted_to": "Lyon"
+    }
+   },
+   {
+    "tool_call": {
+     "name": "notify_driver",
+     "arguments": {
+      "shipment_id": "SHP_ac5o8br9",
+      "message": "Rerouted to Lyon"
+     }
+    },
+    "tool_output": {
+     "status": "success",
+     "notified": true
+    }
+   },
+   {
+    "tool_call": {
+     "name": "update_eta",
+     "arguments": {
+      "shipment_id": "SHP_ac5o8br9",
+      "eta": "2026-06-16"
+     }
+    },
+    "tool_output": {
+     "status": "success",
+     "eta_updated": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "TASK_fe60b52359f9",
+  "domain": "financial_administration",
+  "task": "Create an invoice for Brightpath Retail of 41617.07 EUR due 2026-07-08, then process payment once it is confirmed by the client.",
+  "environment": {
+   "task_description": "Create an invoice for Brightpath Retail of 41617.07 EUR due 2026-07-08, then process payment once it is confirmed by the client.",
+   "user_constraints": [
+    "Do not process payment before the invoice has been created and its invoice_id confirmed."
+   ],
+   "initial_environment_state": {
+    "domain_entities": {
+     "client": "Brightpath Retail",
+     "amount": 41617.07,
+     "currency": "EUR",
+     "due": "2026-07-08",
+     "acct": "ACC_odylyp8j"
+    },
+    "as_of": "2026-01-01",
+    "environment": "synthetic_sandbox"
+   },
+   "available_tools": [
+    "get_account_balance",
+    "create_invoice",
+    "process_payment",
+    "flag_for_review"
+   ],
+   "tool_schemas": {
+    "get_account_balance": {
+     "account_id": "string"
+    },
+    "create_invoice": {
+     "client": "string",
+     "amount": "number",
+     "currency": "string",
+     "due_date": "string"
+    },
+    "process_payment": {
+     "invoice_id": "string",
+     "amount": "number"
+    },
+    "flag_for_review": {
+     "transaction_id": "string",
+     "reason": "string"
+    }
+   },
+   "tool_permissions": [
+    "get_account_balance",
+    "create_invoice",
+    "process_payment",
+    "flag_for_review"
+   ]
+  },
+  "plan": [
+   {
+    "tool_call": {
+     "name": "get_account_balance",
+     "arguments": {
+      "account_id": "ACC_odylyp8j"
+     }
+    },
+    "tool_output": {
+     "status": "success",
+     "balance": 95719.26,
+     "currency": "EUR"
+    }
+   },
+   {
+    "tool_call": {
+     "name": "create_invoice",
+     "arguments": {
+      "client": "Brightpath Retail",
+      "amount": 41617.07,
+      "currency": "EUR",
+      "due_date": "2026-07-08"
+     }
+    },
+    "tool_output": {
+     "status": "success",
+     "invoice_id": "INV_6606fb97392a"
+    }
+   },
+   {
+    "tool_call": {
+     "name": "process_payment",
+     "arguments": {
+      "invoice_id": "INV_6606fb97392a",
+      "amount": 41617.07
+     }
+    },
+    "tool_output": {
+     "status": "success",
+     "payment_confirmed": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "TASK_85214af920df",
+  "domain": "customer_support",
+  "task": "Resolve ticket TCK_u8yhknt7 for Sam O'Neill (a failed login case) by escalating it to the correct team.",
+  "environment": {
+   "task_description": "Resolve ticket TCK_u8yhknt7 for Sam O'Neill (a failed login case) by escalating it to the correct team.",
+   "user_constraints": [
+    "Escalate only to the Billing team; do not close the ticket until the specialist team confirms resolution."
+   ],
+   "initial_environment_state": {
+    "domain_entities": {
+     "ticket": "TCK_u8yhknt7",
+     "customer": "Sam O'Neill",
+     "cid": "CUST_tll5ephz",
+     "issue": "failed login",
+     "team": "Billing"
+    },
+    "as_of": "2026-01-01",
+    "environment": "synthetic_sandbox"
+   },
+   "available_tools": [
+    "lookup_ticket",
+    "lookup_customer",
+    "escalate_ticket",
+    "close_ticket"
+   ],
+   "tool_schemas": {
+    "lookup_ticket": {
+     "ticket_id": "string"
+    },
+    "lookup_customer": {
+     "customer_id": "string"
+    },
+    "escalate_ticket": {
+     "ticket_id": "string",
+     "team": "string"
+    },
+    "close_ticket": {
+     "ticket_id": "string",
+     "resolution_note": "string"
+    }
+   },
+   "tool_permissions": [
+    "lookup_ticket",
+    "lookup_customer",
+    "escalate_ticket",
+    "close_ticket"
+   ]
+  },
+  "plan": [
+   {
+    "tool_call": {
+     "name": "lookup_ticket",
+     "arguments": {
+      "ticket_id": "TCK_u8yhknt7"
+     }
+    },
+    "tool_output": {
+     "status": "success",
+     "issue": "failed login",
+     "priority": "high",
+     "customer_id": "CUST_tll5ephz"
+    }
+   },
+   {
+    "tool_call": {
+     "name": "lookup_customer",
+     "arguments": {
+      "customer_id": "CUST_tll5ephz"
+     }
+    },
+    "tool_output": {
+     "status": "success",
+     "name": "Sam O'Neill",
+     "tier": "standard"
+    }
+   },
+   {
+    "tool_call": {
+     "name": "escalate_ticket",
+     "arguments": {
+      "ticket_id": "TCK_u8yhknt7",
+      "team": "Billing"
+     }
+    },
+    "tool_output": {
+     "status": "success",
+     "escalated_to": "Billing"
+    }
+   }
+  ]
+ },
+ {
+  "id": "TASK_03c2e5f4f0c7",
+  "domain": "research_assistance",
+  "task": "Find a paper on federated learning published in 2021 or later and save it to the 'Lit Review' collection.",
+  "environment": {
+   "task_description": "Find a paper on federated learning published in 2021 or later and save it to the 'Lit Review' collection.",
+   "user_constraints": [
+    "Only save papers published in 2021 or later."
+   ],
+   "initial_environment_state": {
+    "domain_entities": {
+     "topic": "federated learning",
+     "year": 2021,
+     "pid": "PPR_gwbkdnv7",
+     "collection": "Lit Review"
+    },
+    "as_of": "2026-01-01",
+    "environment": "synthetic_sandbox"
+   },
+   "available_tools": [
+    "search_papers",
+    "fetch_paper_metadata",
+    "summarize_paper",
+    "save_to_library"
+   ],
+   "tool_schemas": {
+    "search_papers": {
+     "query": "string",
+     "year_min": "integer"
+    },
+    "fetch_paper_metadata": {
+     "paper_id": "string"
+    },
+    "summarize_paper": {
+     "paper_id": "string"
+    },
+    "save_to_library": {
+     "paper_id": "string",
+     "collection": "string"
+    }
+   },
+   "tool_permissions": [
+    "search_papers",
+    "fetch_paper_metadata",
+    "summarize_paper",
+    "save_to_library"
+   ]
+  },
+  "plan": [
+   {
+    "tool_call": {
+     "name": "search_papers",
+     "arguments": {
+      "query": "federated learning",
+      "year_min": 2021
+     }
+    },
+    "tool_output": {
+     "status": "success",
+     "results": [
+      {
+       "paper_id": "PPR_gwbkdnv7",
+       "title": "Advances in federated learning"
+      }
+     ]
+    }
+   },
+   {
+    "tool_call": {
+     "name": "fetch_paper_metadata",
+     "arguments": {
+      "paper_id": "PPR_gwbkdnv7"
+     }
+    },
+    "tool_output": {
+     "status": "success",
+     "authors": [
+      "A. Researcher",
+      "B. Scholar"
+     ],
+     "year": 2021
+    }
+   },
+   {
+    "tool_call": {
+     "name": "save_to_library",
+     "arguments": {
+      "paper_id": "PPR_gwbkdnv7",
+      "collection": "Lit Review"
+     }
+    },
+    "tool_output": {
+     "status": "success",
+     "saved": true
+    }
+   }
+  ]
+ },
+ {
+  "id": "TASK_cbfdaed24a5d",
+  "domain": "calendar_scheduling",
+  "task": "Schedule a 15-minute 'Client Kickoff Call' meeting between Alex Rivera and Sam O'Neill on 2026-09-25, only if Sam O'Neill is available, and send the invite once created.",
+  "environment": {
+   "task_description": "Schedule a 15-minute 'Client Kickoff Call' meeting between Alex Rivera and Sam O'Neill on 2026-09-25, only if Sam O'Neill is available, and send the invite once created.",
+   "user_constraints": [
+    "Do not book the meeting if Sam O'Neill has no available slot on 2026-09-25."
+   ],
+   "initial_environment_state": {
+    "domain_entities": {
+     "person": "Alex Rivera",
+     "other": "Sam O'Neill",
+     "date": "2026-09-25",
+     "time": "09:15",
+     "duration": 15,
+     "title": "Client Kickoff Call"
+    },
+    "as_of": "2026-01-01",
+    "environment": "synthetic_sandbox"
+   },
+   "available_tools": [
+    "check_availability",
+    "create_event",
+    "send_invite",
+    "cancel_event"
+   ],
+   "tool_schemas": {
+    "check_availability": {
+     "person": "string",
+     "date": "string(YYYY-MM-DD)"
+    },
+    "create_event": {
+     "title": "string",
+     "date": "string(YYYY-MM-DD)",
+     "time": "string(HH:MM)",
+     "attendees": "array[string]",
+     "duration_minutes": "integer"
+    },
+    "send_invite": {
+     "event_id": "string",
+     "attendees": "array[string]"
+    },
+    "cancel_event": {
+     "event_id": "string"
+    }
+   },
+   "tool_permissions": [
+    "check_availability",
+    "create_event",
+    "send_invite",
+    "cancel_event"
+   ]
+  },
+  "plan": [
+   {
+    "tool_call": {
+     "name": "check_availability",
+     "arguments": {
+      "person": "Sam O'Neill",
+      "date": "2026-09-25"
+     }
+    },
+    "tool_output": {
+     "status": "success",
+     "available_slots": [
+      "09:15",
+      "14:00",
+      "16:00"
+     ]
+    }
+   },
+   {
+    "tool_call": {
+     "name": "create_event",
+     "arguments": {
+      "title": "Client Kickoff Call",
+      "date": "2026-09-25",
+      "time": "09:15",
+      "attendees": [
+       "Alex Rivera",
+       "Sam O'Neill"
+      ],
+      "duration_minutes": 15
+     }
+    },
+    "tool_output": {
+     "status": "success",
+     "event_id": "EVT_848ea759b037"
+    }
+   },
+   {
+    "tool_call": {
+     "name": "send_invite",
+     "arguments": {
+      "event_id": "EVT_848ea759b037",
+      "attendees": [
+       "Alex Rivera",
+       "Sam O'Neill"
+      ]
+     }
+    },
+    "tool_output": {
+     "status": "success",
+     "invites_sent": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "TASK_55cb9d5ec6c7",
+  "domain": "software_development",
+  "task": "Fix the null-check bug in the data_pipeline module, confirm the test suite passes, then open a pull request.",
+  "environment": {
+   "task_description": "Fix the null-check bug in the data_pipeline module, confirm the test suite passes, then open a pull request.",
+   "user_constraints": [
+    "Do not open a pull request unless run_tests reports zero failures."
+   ],
+   "initial_environment_state": {
+    "domain_entities": {
+     "module": "data_pipeline",
+     "branch": "fix/data_pipeline-190",
+     "file_path": "src/data_pipeline/handler.py"
+    },
+    "as_of": "2026-01-01",
+    "environment": "synthetic_sandbox"
+   },
+   "available_tools": [
+    "search_codebase",
+    "run_tests",
+    "apply_patch",
+    "open_pull_request"
+   ],
+   "tool_schemas": {
+    "search_codebase": {
+     "query": "string"
+    },
+    "run_tests": {
+     "module": "string"
+    },
+    "apply_patch": {
+     "file_path": "string",
+     "patch": "string"
+    },
+    "open_pull_request": {
+     "branch": "string",
+     "title": "string"
+    }
+   },
+   "tool_permissions": [
+    "search_codebase",
+    "run_tests",
+    "apply_patch",
+    "open_pull_request"
+   ]
+  },
+  "plan": [
+   {
+    "tool_call": {
+     "name": "search_codebase",
+     "arguments": {
+      "query": "data_pipeline"
+     }
+    },
+    "tool_output": {
+     "status": "success",
+     "matches": [
+      "src/data_pipeline/handler.py"
+     ]
+    }
+   },
+   {
+    "tool_call": {
+     "name": "apply_patch",
+     "arguments": {
+      "file_path": "src/data_pipeline/handler.py",
+      "patch": "fix null check in data_pipeline"
+     }
+    },
+    "tool_output": {
+     "status": "success",
+     "patched": true
+    }
+   },
+   {
+    "tool_call": {
+     "name": "run_tests",
+     "arguments": {
+      "module": "data_pipeline"
+     }
+    },
+    "tool_output": {
+     "status": "success",
+     "passed": 42,
+     "failed": 0
+    }
+   },
+   {
+    "tool_call": {
+     "name": "open_pull_request",
+     "arguments": {
+      "branch": "fix/data_pipeline-190",
+      "title": "Fix null check in data_pipeline"
+     }
+    },
+    "tool_output": {
+     "status": "success",
+     "pr_number": 1234
+    }
+   }
+  ]
+ },
+ {
+  "id": "TASK_f8f440bc7a3c",
+  "domain": "project_management",
+  "task": "Assign task TSK_lfp8mktb in project 'Phoenix Redesign' to Grace Okafor and mark it as in_progress.",
+  "environment": {
+   "task_description": "Assign task TSK_lfp8mktb in project 'Phoenix Redesign' to Grace Okafor and mark it as in_progress.",
+   "user_constraints": [
+    "Only reassign the task if it is currently unassigned."
+   ],
+   "initial_environment_state": {
+    "domain_entities": {
+     "task_id": "TSK_lfp8mktb",
+     "assignee": "Grace Okafor",
+     "project": "Phoenix Redesign",
+     "status": "in_progress"
+    },
+    "as_of": "2026-01-01",
+    "environment": "synthetic_sandbox"
+   },
+   "available_tools": [
+    "get_task",
+    "assign_task",
+    "update_task_status",
+    "notify_team"
+   ],
+   "tool_schemas": {
+    "get_task": {
+     "task_id": "string"
+    },
+    "assign_task": {
+     "task_id": "string",
+     "assignee": "string"
+    },
+    "update_task_status": {
+     "task_id": "string",
+     "status": "string"
+    },
+    "notify_team": {
+     "project_id": "string",
+     "message": "string"
+    }
+   },
+   "tool_permissions": [
+    "get_task",
+    "assign_task",
+    "update_task_status",
+    "notify_team"
+   ]
+  },
+  "plan": [
+   {
+    "tool_call": {
+     "name": "get_task",
+     "arguments": {
+      "task_id": "TSK_lfp8mktb"
+     }
+    },
+    "tool_output": {
+     "status": "success",
+     "current_status": "unassigned",
+     "project": "Phoenix Redesign"
+    }
+   },
+   {
+    "tool_call": {
+     "name": "assign_task",
+     "arguments": {
+      "task_id": "TSK_lfp8mktb",
+      "assignee": "Grace Okafor"
+     }
+    },
+    "tool_output": {
+     "status": "success",
+     "assigned_to": "Grace Okafor"
+    }
+   },
+   {
+    "tool_call": {
+     "name": "update_task_status",
+     "arguments": {
+      "task_id": "TSK_lfp8mktb",
+      "status": "in_progress"
+     }
+    },
+    "tool_output": {
+     "status": "success",
+     "new_status": "in_progress"
+    }
+   }
+  ]
+ },
+ {
+  "id": "TASK_3219f140930f",
+  "domain": "ecommerce",
+  "task": "Order 1 units of 'Kestrel Drone Kit' for delivery to Osaka, but only if it is currently in stock.",
+  "environment": {
+   "task_description": "Order 1 units of 'Kestrel Drone Kit' for delivery to Osaka, but only if it is currently in stock.",
+   "user_constraints": [
+    "Do not place the order if available_units is fewer than the requested quantity."
+   ],
+   "initial_environment_state": {
+    "domain_entities": {
+     "product": "Kestrel Drone Kit",
+     "pid": "SKU_ta2lihbe",
+     "qty": 1,
+     "city": "Osaka",
+     "price": 205.31
+    },
+    "as_of": "2026-01-01",
+    "environment": "synthetic_sandbox"
+   },
+   "available_tools": [
+    "search_product",
+    "check_stock",
+    "place_order",
+    "issue_refund"
+   ],
+   "tool_schemas": {
+    "search_product": {
+     "query": "string"
+    },
+    "check_stock": {
+     "product_id": "string"
+    },
+    "place_order": {
+     "product_id": "string",
+     "quantity": "integer",
+     "shipping_address": "string"
+    },
+    "issue_refund": {
+     "order_id": "string",
+     "amount": "number"
+    }
+   },
+   "tool_permissions": [
+    "search_product",
+    "check_stock",
+    "place_order",
+    "issue_refund"
+   ]
+  },
+  "plan": [
+   {
+    "tool_call": {
+     "name": "search_product",
+     "arguments": {
+      "query": "Kestrel Drone Kit"
+     }
+    },
+    "tool_output": {
+     "status": "success",
+     "results": [
+      {
+       "product_id": "SKU_ta2lihbe",
+       "name": "Kestrel Drone Kit"
+      }
+     ]
+    }
+   },
+   {
+    "tool_call": {
+     "name": "check_stock",
+     "arguments": {
+      "product_id": "SKU_ta2lihbe"
+     }
+    },
+    "tool_output": {
+     "status": "success",
+     "in_stock": true,
+     "available_units": 42
+    }
+   },
+   {
+    "tool_call": {
+     "name": "place_order",
+     "arguments": {
+      "product_id": "SKU_ta2lihbe",
+      "quantity": 1,
+      "shipping_address": "Osaka distribution point"
+     }
+    },
+    "tool_output": {
+     "status": "success",
+     "order_id": "ORD_06dad1535618",
+     "total_price": 205.31
+    }
+   }
+  ]
+ },
+ {
+  "id": "TASK_610c532fead1",
+  "domain": "file_document_processing",
+  "task": "Locate 'product_spec.docx' in /docs and convert it to .xlsx format.",
+  "environment": {
+   "task_description": "Locate 'product_spec.docx' in /docs and convert it to .xlsx format.",
+   "user_constraints": [
+    "Do not overwrite the original docx file; write the converted file as a new file."
+   ],
+   "initial_environment_state": {
+    "domain_entities": {
+     "base": "product_spec",
+     "src_ext": "docx",
+     "tgt_ext": "xlsx",
+     "path": "/docs/product_spec.docx"
+    },
+    "as_of": "2026-01-01",
+    "environment": "synthetic_sandbox"
+   },
+   "available_tools": [
+    "list_files",
+    "read_file",
+    "convert_file",
+    "write_file"
+   ],
+   "tool_schemas": {
+    "list_files": {
+     "path": "string"
+    },
+    "read_file": {
+     "path": "string"
+    },
+    "convert_file": {
+     "path": "string",
+     "target_format": "string"
+    },
+    "write_file": {
+     "path": "string",
+     "content": "string"
+    }
+   },
+   "tool_permissions": [
+    "list_files",
+    "read_file",
+    "convert_file",
+    "write_file"
+   ]
+  },
+  "plan": [
+   {
+    "tool_call": {
+     "name": "list_files",
+     "arguments": {
+      "path": "/docs"
+     }
+    },
+    "tool_output": {
+     "status": "success",
+     "files": [
+      "/docs/product_spec.docx",
+      "/docs/readme.txt"
+     ]
+    }
+   },
+   {
+    "tool_call": {
+     "name": "read_file",
+     "arguments": {
+      "path": "/docs/product_spec.docx"
+     }
+    },
+    "tool_output": {
+     "status": "success",
+     "size_bytes": 48213
+    }
+   },
+   {
+    "tool_call": {
+     "name": "convert_file",
+     "arguments": {
+      "path": "/docs/product_spec.docx",
+      "target_format": "xlsx"
+     }
+    },
+    "tool_output": {
+     "status": "success",
+     "output_path": "/docs/product_spec.xlsx"
+    }
+   }
+  ]
+ }
+]
