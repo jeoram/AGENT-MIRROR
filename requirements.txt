@@ -14,6 +14,9 @@ joblib==1.5.2
 matplotlib==3.10.6
 seaborn==0.13.2
 
+# Language detection (notebook 02)
+langdetect==1.0.9
+
 # Transformers (notebook 05; optional for the demo)
 torch==2.8.0
 transformers==4.57.1
