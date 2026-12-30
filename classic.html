@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AGENT MIRROR · watch an agent, get its diagnosis</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪞</text></svg>">
+  <link rel="stylesheet" href="./clean.css">
+  <script src="./py-api.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>Agent Mirror</h1>
+    <p>Watch an AI agent work, then read how it failed (or that it did not).</p>
+  </div>
+  <nav class="status">
+    <span class="pill" id="pill-model"><i class="dot"></i><span>connecting…</span></span>
+    <a class="link" href="./">Mirror</a> <a class="link" href="./lab.html">Trace lab</a>
+  </nav>
+</header>
+
+<main class="flow">
+  <!-- 1. AGENT -->
+  <section class="stage" id="stage-agent">
+    <h2><span class="num">1</span>Choose an agent</h2>
+    <div class="agents" id="agents"></div>
+    <details class="fold">
+      <summary>Test agents <small>scripted, each makes one known mistake</small></summary>
+      <div class="agents" id="test-agents"></div>
+    </details>
+  </section>
+
+  <!-- 2. MISSION -->
+  <section class="stage" id="stage-mission">
+    <h2><span class="num">2</span>Give it a mission</h2>
+    <div class="missions" id="missions"></div>
+    <details class="fold">
+      <summary>Long missions <small>6-8 actions, forbidden tools, out of distribution</small></summary>
+      <div class="missions" id="missions-ext"></div>
+    </details>
+
+    <div class="launch">
+      <div class="designs" id="designs" hidden></div>
+      <label class="switch"><input type="checkbox" id="fault"><span></span>Make the first tool call fail once</label>
+      <span class="spacer"></span>
+      <span class="dim" id="launch-summary">select an agent and a mission</span>
+      <button class="go" id="btn-run" disabled>Launch</button>
+    </div>
+  </section>
+
+  <!-- 3. RUN + DIAGNOSIS -->
+  <section class="stage" id="stage-run" hidden>
+    <div class="run-head">
+      <h2><span class="num">3</span><span id="run-title">Run</span></h2>
+      <span class="spacer"></span>
+      <button class="ghost" id="btn-again">Run again</button>
+      <button class="ghost" id="btn-change">Change</button>
+    </div>
+    <p class="dim" id="run-sub"></p>
+
+    <div class="run">
+      <div class="panel">
+        <div class="panel-head"><span id="feed-agent">Agent at work</span><span class="spacer"></span>
+          <span class="dim" id="feed-count">0 steps</span></div>
+        <div class="mission-box" id="mission-box"></div>
+        <div class="feed" id="feed"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">Diagnosis<span class="spacer"></span><span class="dim" id="model-name"></span></div>
+
+        <div class="watching" id="watching">
+          <div class="spinner"></div>
+          <p id="watching-text">Watching the agent…</p>
+        </div>
+
+        <div id="report" hidden>
+          <div class="verdict" id="verdict">
+            <div class="v-top">
+              <span class="v-label" id="v-label"></span>
+              <span class="conf"><b id="conf">—</b> confidence</span>
+            </div>
+            <h3 id="v-name"></h3>
+            <div class="meter"><svg viewBox="0 0 120 120" hidden><circle id="ring-arc"/></svg><i id="meter-fill"></i></div>
+            <p id="v-expl"></p>
+          </div>
+
+          <div class="block">
+            <div class="block-title">How to fix the agent</div>
+            <p class="fix" id="fix"></p>
+          </div>
+
+          <div class="callout" id="expectation" hidden></div>
+          <div class="callout" id="agreement"></div>
+          <div class="callout warn" id="caveat" hidden></div>
+
+          <details class="fold details">
+            <summary>Details <small>step checks, top hypotheses, cues, model input</small></summary>
+            <div class="block">
+              <div class="block-title">Step review</div>
+              <div id="review"></div>
+              <div class="coverage" id="coverage"></div>
+            </div>
+            <div class="block">
+              <div class="block-title">Top 5 hypotheses</div>
+              <div id="bars"></div>
+            </div>
+            <div class="block">
+              <div class="block-title">Decisive cues</div>
+              <div id="terms" class="terms"></div>
+            </div>
+            <div class="block">
+              <div class="block-title">Exact text seen by the model</div>
+              <pre id="model-input" class="terminal"></pre>
+            </div>
+            <button class="ghost" id="btn-download">Download the trace (JSON)</button>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  TF-IDF + logistic regression trained on AgentFailureBench · supervisor checks are simple rules shown separately
+</footer>
+
+<script src="./live.js"></script>
+<script>
+  // Keep the flat confidence bar in sync with the value live.js writes into #conf.
+  new MutationObserver(() => {
+    const v = parseInt(document.getElementById("conf").textContent, 10);
+    document.getElementById("meter-fill").style.width = (isNaN(v) ? 0 : v) + "%";
+  }).observe(document.getElementById("conf"), { childList: true, characterData: true, subtree: true });
+</script>
+</body>
+</html>

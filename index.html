@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mirror · the agent clinic</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%2336c6ff'/></svg>">
+  <link rel="stylesheet" href="./mirror.css">
+  <script src="./py-api.js"></script>
+</head>
+<body>
+<div class="glow"></div>
+
+<header class="top">
+  <div class="brand">
+    <div class="orb sm" id="orb-top"></div>
+    <div><b>MIRROR</b><span>the agent clinic</span></div>
+  </div>
+  <nav>
+    <button type="button" class="voice-btn" id="voice-btn" title="Mirror explains out loud what is happening"><i></i><span>Voice on</span></button>
+    <span class="status" id="status"><i></i><span>connecting…</span></span>
+    <a href="./classic.html">Classic view</a>
+    <a href="./lab.html">Trace lab</a>
+  </nav>
+</header>
+
+<main class="clinic">
+  <!-- ============================== consultation -->
+  <section class="consult">
+    <div class="consult-head">
+      <div class="orb" id="orb"></div>
+      <div>
+        <h1>Mirror</h1>
+        <p id="orb-state">ready</p>
+      </div>
+    </div>
+    <div class="chat" id="chat"></div>
+    <div class="chips" id="chips"></div>
+    <form class="ask" id="ask" autocomplete="off">
+      <input id="q" placeholder="Reply to Mirror, or pick an option above…">
+      <button type="button" class="mic" id="mic" title="Speak to Mirror" aria-label="Speak to Mirror" hidden>🎤</button>
+      <button type="submit" aria-label="Send">➤</button>
+    </form>
+  </section>
+
+  <!-- ============================== patient monitor -->
+  <aside class="monitor">
+    <div class="m-title">Patient monitor</div>
+
+    <div class="patient">
+      <div class="p-av" id="p-av">?</div>
+      <div class="p-id">
+        <b id="p-name">No patient yet</b>
+        <span id="p-sub">choose an agent in the consultation</span>
+      </div>
+      <span class="p-state" id="p-state">waiting</span>
+    </div>
+
+    <div class="p-mission" id="p-mission" hidden></div>
+
+    <div class="ecg">
+      <svg id="ecg" viewBox="0 0 600 80" preserveAspectRatio="none">
+        <line class="base" x1="0" y1="50" x2="600" y2="50"/>
+        <g id="beats"></g>
+        <circle id="ecg-dot" cx="0" cy="50" r="3"/>
+      </svg>
+    </div>
+
+    <div class="vitals">
+      <div><b id="v-steps">0</b><span>steps</span></div>
+      <div><b id="v-errors">0</b><span>tool errors</span></div>
+      <div><b id="v-time">0.0s</b><span>exam time</span></div>
+    </div>
+
+    <div class="m-sub">Observation log</div>
+    <ol class="log" id="log"><li class="empty">Nothing observed yet.</li></ol>
+
+    <div class="m-sub">All patients <small>click one to examine it</small></div>
+    <ul class="roster" id="roster"></ul>
+
+    <div id="ddx" hidden>
+      <div class="m-sub">Differential diagnosis</div>
+      <div id="ddx-bars"></div>
+    </div>
+  </aside>
+</main>
+
+<script src="./mirror.js"></script>
+</body>
+</html>
