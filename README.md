@@ -23,7 +23,16 @@ TF-IDF + logistic regression on AgentFailureBench, 12 classes, macro-F1 with 95 
 
 Auxiliary task: MAST multi-label failure modes, micro-F1 0.637 on test (n = 85).
 
-The Transformer comparison (notebook 05, CPU version) is in progress: see the open Issues.
+### Transformer comparison (notebook 05, CPU version)
+
+| Model | Test macro-F1 |
+|---|---|
+| **TF-IDF + logistic regression** (selected) | 0.692 |
+| Frozen MiniLM + logistic regression | 0.689 |
+| Ensemble (0.8 TF-IDF + 0.2 MiniLM) | 0.712 |
+
+MiniLM does not beat the baseline. The ensemble is better on `test`, but its gain is not significant on
+`hard_evaluation`, so TF-IDF stays the final model. Details: [model card](notebooks/MODEL_CARD.md).
 
 ## Repository structure
 
