@@ -10,7 +10,7 @@ same pipeline as training: `render(strict view)` then `normalize_text`
 of the report.
 
 Command line:
-    python -m agent_mirror.predict app/examples/01_logistique_correct.json
+    python -m agent_mirror.predict app/examples/01_delivery_correct.json
     python -m agent_mirror.predict my_trace.json --encoder
 """
 from __future__ import annotations

@@ -64,6 +64,29 @@ Difference with TF-IDF (paired bootstrap, 95 % CI; an interval that contains 0 i
 
 The validation gains are optimistic, since the settings were chosen on that split.
 
+### Scores without the traces already seen in training
+
+After anonymization, some evaluation traces have exactly the same `strict` text as a training trace
+(see `master_dataset/data_card.md`). They are removed here, and the same predictions are scored again:
+nothing is retrained. Macro-F1, with the score on the full split in parentheses:
+
+| Split | Removed | n kept | TF-IDF | MiniLM | Ensemble |
+|---|---|---|---|---|---|
+| validation | 106 (13.0 %) | 710 | 0.747 (0.743) | 0.708 (0.704) | 0.787 (0.785) |
+| test | 85 (10.2 %) | 750 | 0.687 (0.692) | 0.686 (0.689) | 0.708 (0.712) |
+| hard_evaluation | 24 (3.3 %) | 712 | 0.674 (0.674) | 0.639 (0.641) | 0.685 (0.686) |
+| failure_recovery | 35 (4.7 %) | 714 | 0.664 (0.667) | 0.632 (0.636) | 0.689 (0.693) |
+| test + hard + recovery | 144 (6.2 %) | 2,176 | 0.726 (0.730) | 0.708 (0.711) | 0.749 (0.753) |
+
+- **The duplicates barely inflate the scores**: about 0.005 of macro-F1 at most, much less than the width of the
+  confidence intervals (TF-IDF on `test`: 95 % CI [0.653, 0.717]).
+- **They are easier, though**: on the 85 removed `test` traces, the accuracy of TF-IDF is 0.93, against 0.74 on the others.
+- **The final choice does not change.** The ensemble still gains on `test` (+0.021, 95 % CI [0.005, 0.038]) but not
+  significantly on `hard_evaluation` (+0.011, 95 % CI [-0.002, 0.024]).
+
+To reproduce: run notebook 03, remove the evaluation rows whose `view_hash` exists in `train`, then score
+`lm_outputs_cpu/predictions_tfidf_minilm_ensemble.parquet` (joined on `uid`).
+
 Calibration on test + hard + recovery (lower is better, except accuracy):
 
 | Model | Accuracy | ECE | Log-loss | Brier |
